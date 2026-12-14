@@ -1,0 +1,543 @@
+/* =========================================================
+   LATEST TRAVEL / BLOG SECTION - JAGANNATH TOUR & HUB (PURI)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.latesttravel-section {
+  --brand-navy: #0b2154;
+  --brand-navy-deep: #07163a;
+  --brand-gold: #d97706;
+  --brand-saffron: #f59e0b;
+  --brand-terracotta: #b83b14;
+  --bg-ivory: #fffdf9;
+  --surface-warm: #fff7eb;
+  --text-body: #4a586e;
+
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(217, 119, 6, 0.06),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(11, 33, 84, 0.05),
+      transparent 30%
+    ),
+    var(--bg-ivory);
+  padding: 85px 24px 105px 24px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--brand-navy);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.latesttravel-section *,
+.latesttravel-section *::before,
+.latesttravel-section *::after {
+  box-sizing: border-box;
+}
+
+.latesttravel-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Background Map & Pine Line Art */
+.bg-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-world-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(217, 119, 6, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.55;
+  mask-image: radial-gradient(circle, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle, black 40%, transparent 80%);
+}
+
+.bg-pine-trees {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  width: 90px;
+  opacity: 0.55;
+  color: var(--brand-gold);
+}
+
+/* ================= HEADER ================= */
+.latesttravel-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.latesttravel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-terracotta);
+  background: var(--surface-warm);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.badge-arrow,
+.badge-sparkle {
+  font-size: 16px;
+  color: var(--brand-gold);
+}
+
+.latesttravel-main-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.latesttravel-main-title span {
+  color: var(--brand-terracotta);
+}
+
+/* ================= 2-COLUMN GRID ================= */
+.latesttravel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+/* ================= IMAGE & SHINE HOVER EFFECT ================= */
+.blog-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.shine-overlay {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 253, 249, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: none;
+}
+
+.featured-card:hover .shine-overlay,
+.horizontal-post-card:hover .shine-overlay {
+  left: 150%;
+  transition: left 0.8s ease-in-out;
+}
+
+.featured-card:hover .blog-img,
+.horizontal-post-card:hover .blog-img {
+  transform: scale(1.06);
+}
+
+/* ================= LEFT FEATURED CARD ================= */
+.featured-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(11, 33, 84, 0.07);
+  border: 1.5px solid rgba(217, 119, 6, 0.22);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-gold);
+  box-shadow: 0 16px 36px rgba(11, 33, 84, 0.13);
+}
+
+.featured-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  background-color: var(--brand-navy-deep);
+}
+
+.featured-content {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-body);
+  margin-bottom: 12px;
+}
+
+.author-link {
+  background: none;
+  border: none;
+  color: var(--brand-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.author-link:hover {
+  color: var(--brand-terracotta);
+}
+
+.meta-dot {
+  font-size: 10px;
+  color: var(--brand-gold);
+}
+
+.featured-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid rgba(217, 119, 6, 0.16);
+  padding-top: 18px;
+}
+
+/* ================= VIEW POST BUTTON ================= */
+.view-post-btn {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--brand-terracotta);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.view-post-btn:hover {
+  color: var(--brand-navy);
+}
+
+.arrow-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  border: 1.2px solid var(--brand-gold);
+  color: var(--brand-terracotta);
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.view-post-btn:hover .arrow-circle {
+  background: var(--brand-terracotta);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.social-links-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-links-row button {
+  background: none;
+  border: none;
+  color: var(--text-body);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.social-links-row button:hover {
+  color: var(--brand-terracotta);
+  transform: translateY(-1px);
+}
+
+/* ================= RIGHT STACKED CARDS ================= */
+.stacked-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.horizontal-post-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(11, 33, 84, 0.06);
+  border: 1.5px solid rgba(217, 119, 6, 0.2);
+  display: flex;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  min-height: 165px;
+}
+
+.horizontal-post-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-gold);
+  box-shadow: 0 14px 30px rgba(11, 33, 84, 0.11);
+}
+
+.horizontal-img-wrap {
+  position: relative;
+  width: 220px;
+  min-width: 220px;
+  overflow: hidden;
+  background-color: var(--brand-navy-deep);
+}
+
+/* Circular Date Badge */
+.date-circle-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(7, 22, 58, 0.78);
+  border: 1.5px solid var(--brand-saffron);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(7, 22, 58, 0.25);
+}
+
+.date-number {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--brand-saffron);
+  margin-bottom: 2px;
+}
+
+.date-month {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.horizontal-content {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.post-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-body);
+  margin-bottom: 8px;
+}
+
+.category-text {
+  color: var(--brand-terracotta);
+  font-weight: 700;
+}
+
+.horizontal-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.horizontal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.read-time-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fire-icon {
+  font-size: 12px;
+  color: var(--brand-gold);
+}
+
+.read-time-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* ================= MOBILE CONTROLS ================= */
+.mobile-blog-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mobile-single-card-view {
+  width: 100%;
+  max-width: 420px;
+}
+
+.mobile-slider-controls {
+  display: none;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 1024px) {
+  .latesttravel-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .featured-img-wrap {
+    height: 320px;
+  }
+
+  .horizontal-img-wrap {
+    width: 200px;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 650px) {
+  .latesttravel-section {
+    padding: 60px 16px 70px 16px;
+  }
+
+  .latesttravel-main-title {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .horizontal-post-card {
+    flex-direction: column;
+  }
+
+  .horizontal-img-wrap {
+    width: 100%;
+    min-width: 100%;
+    height: 220px;
+  }
+
+  .featured-img-wrap {
+    height: 220px;
+  }
+
+  .featured-content,
+  .horizontal-content {
+    padding: 20px 18px;
+  }
+
+  .mobile-slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 25px;
+  }
+
+  .slider-arrow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(217, 119, 6, 0.35);
+    background-color: #ffffff;
+    color: var(--brand-navy);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(11, 33, 84, 0.08);
+    transition: all 0.2s ease;
+  }
+
+  .slider-arrow-btn:active {
+    background: linear-gradient(135deg, var(--brand-terracotta), var(--brand-gold));
+    color: #ffffff;
+    border-color: var(--brand-terracotta);
+    transform: scale(0.94);
+  }
+
+  .slider-indicator-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(217, 119, 6, 0.3);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .slider-dot.active {
+    background: linear-gradient(90deg, var(--brand-terracotta), var(--brand-gold));
+    width: 22px;
+    border-radius: 12px;
+  }
+}

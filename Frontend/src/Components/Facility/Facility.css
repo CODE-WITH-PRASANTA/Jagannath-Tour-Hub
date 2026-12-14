@@ -1,0 +1,350 @@
+/* =========================================================
+   FACILITY SECTION - JAGANNATH TOUR & HUB
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.facility-section {
+  --brand-navy: #0b2154;
+  --brand-navy-deep: #07163a;
+  --brand-gold: #d97706;
+  --brand-saffron: #f59e0b;
+  --brand-terracotta: #b83b14;
+  --bg-ivory: #fffdf9;
+  --surface-warm: #fff7eb;
+  --text-body: #4a586e;
+
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 8% 15%,
+      rgba(217, 119, 6, 0.06),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 92% 85%,
+      rgba(11, 33, 84, 0.05),
+      transparent 30%
+    ),
+    var(--bg-ivory);
+  padding: 84px 24px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--brand-navy);
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.facility-section *,
+.facility-section *::before,
+.facility-section *::after {
+  box-sizing: border-box;
+}
+
+.facility-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 70px;
+  align-items: stretch;
+}
+
+/* ================= LEFT CONTENT & SOFT FADE BACKGROUND ================= */
+.facility-left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 24px 0;
+  z-index: 1;
+}
+
+.facility-left-col::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -15%;
+  width: 130%;
+  height: 120%;
+  background-image: var(--bg-image);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.facility-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  color: var(--brand-terracotta);
+  background: var(--surface-warm);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.badge-arrow,
+.badge-wave {
+  font-size: 16px;
+  color: var(--brand-gold);
+}
+
+/* ================= SLIDE TRANSITIONS ================= */
+.slide-content-wrapper {
+  transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide-fade-in {
+  opacity: 1;
+  transform: translateX(0);
+  animation: slideInText 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.slide-fade-out {
+  opacity: 0;
+  transform: translateX(-15px);
+}
+
+@keyframes slideInText {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.facility-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  margin: 0 0 20px 0;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.facility-desc {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-body);
+  margin: 0 0 32px 0;
+  max-width: 520px;
+}
+
+/* 2-Column Features Grid */
+.facility-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 16px;
+  margin-bottom: 40px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bullet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-terracotta), var(--brand-gold));
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+  flex-shrink: 0;
+}
+
+.feature-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+/* ================= PAGINATION ================= */
+.facility-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  user-select: none;
+  margin-top: auto;
+}
+
+.page-arrow {
+  background: #ffffff;
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  color: var(--brand-navy);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(11, 33, 84, 0.08);
+  transition: all 0.25s ease;
+}
+
+.page-arrow:hover {
+  background: linear-gradient(135deg, var(--brand-terracotta) 0%, var(--brand-gold) 100%);
+  border-color: var(--brand-saffron);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(184, 59, 20, 0.28);
+}
+
+.page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.num-btn {
+  cursor: pointer;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+}
+
+.num-btn:hover {
+  color: var(--brand-gold);
+}
+
+.num-btn.active {
+  color: var(--brand-terracotta);
+  font-weight: 800;
+}
+
+.num-slash {
+  color: rgba(217, 119, 6, 0.45);
+  font-size: 16px;
+}
+
+/* ================= RIGHT IMAGE COLUMN ================= */
+.facility-right-col {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  width: 100%;
+}
+
+.facility-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  border-radius: 24px;
+  border: 2px solid rgba(217, 119, 6, 0.25);
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(11, 33, 84, 0.16);
+  background-color: var(--brand-navy-deep);
+}
+
+.facility-main-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out, transform 0.7s ease;
+  transform: scale(1.05);
+}
+
+.facility-main-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Heritage / Rating Badge */
+.tripadvisor-badge {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: linear-gradient(145deg, #fffdf9 0%, #fff4de 100%);
+  border: 2px solid var(--brand-gold);
+  border-radius: 50%;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.22);
+  z-index: 5;
+}
+
+.ta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.ta-label-top {
+  font-size: 7.5px;
+  font-weight: 800;
+  color: var(--brand-terracotta);
+}
+
+.ta-label-mid {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--brand-navy);
+}
+
+.ta-icon {
+  font-size: 22px;
+  color: var(--brand-gold);
+  margin: 3px 0;
+}
+
+.ta-label-bot {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: var(--text-body);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .facility-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .facility-img-wrapper {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 650px) {
+  .facility-section {
+    padding: 50px 16px;
+  }
+
+  .facility-title {
+    font-size: 32px;
+  }
+
+  .facility-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .facility-img-wrapper {
+    min-height: 380px;
+  }
+}

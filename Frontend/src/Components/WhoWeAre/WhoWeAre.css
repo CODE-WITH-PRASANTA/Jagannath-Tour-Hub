@@ -1,0 +1,464 @@
+/* =========================================================
+   WHO WE ARE SECTION - JAGANNATH TOUR & HUB (PURI)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.WhoWeAre {
+  --WhoWeAre-navy: #0b2154;
+  --WhoWeAre-navy-deep: #07163a;
+  --WhoWeAre-gold: #d97706;
+  --WhoWeAre-saffron: #f59e0b;
+  --WhoWeAre-terracotta: #b83b14;
+  --WhoWeAre-ocean: #0284c7;
+  --WhoWeAre-amber: #c2410c;
+
+  --WhoWeAre-text: #0b2154;
+  --WhoWeAre-description: #4a586e;
+  --WhoWeAre-bg: #fffdf9;
+
+  position: relative;
+  width: 100%;
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(217, 119, 6, 0.06),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(11, 33, 84, 0.05),
+      transparent 30%
+    ),
+    var(--WhoWeAre-bg);
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.WhoWeAre *,
+.WhoWeAre *::before,
+.WhoWeAre *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.WhoWeAre__container {
+  width: min(100% - 55px, 1440px);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADING AREA
+========================================================= */
+
+.WhoWeAre__heading-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* =========================================================
+   WHO WE ARE LABEL
+========================================================= */
+
+.WhoWeAre__label {
+  position: relative;
+  min-width: 210px;
+  height: 44px;
+  padding: 0 22px;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff5e4;
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  border-radius: 999px;
+  animation: WhoWeAreLabelFloat 4s ease-in-out infinite;
+}
+
+.WhoWeAre__label span {
+  position: relative;
+  z-index: 2;
+  color: var(--WhoWeAre-terracotta);
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@keyframes WhoWeAreLabelFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* =========================================================
+   MAIN HEADING
+========================================================= */
+
+.WhoWeAre__title {
+  margin: 0;
+  color: var(--WhoWeAre-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+}
+
+.WhoWeAre__title span {
+  color: var(--WhoWeAre-terracotta);
+}
+
+/* =========================================================
+   INTRO CONTENT
+========================================================= */
+
+.WhoWeAre__intro {
+  max-width: 880px;
+  margin: 16px auto 0;
+  color: var(--WhoWeAre-description);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.WhoWeAre__intro strong {
+  color: var(--WhoWeAre-navy);
+}
+
+/* =========================================================
+   CARD GRID
+========================================================= */
+
+.WhoWeAre__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 34px;
+  align-items: start;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.WhoWeAre__card {
+  position: relative;
+  min-width: 0;
+  height: 155px;
+  padding: 20px 26px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba(217, 119, 6, 0.2);
+  box-shadow: 0 8px 24px rgba(11, 33, 84, 0.06);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(25px) scale(0.98);
+  animation-delay: var(--WhoWeAre-delay);
+  transition:
+    background 0.35s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.WhoWeAre__card::before,
+.WhoWeAre__card::after {
+  display: none;
+  content: none;
+}
+
+.WhoWeAre__card:nth-child(1),
+.WhoWeAre__card:nth-child(3),
+.WhoWeAre__card:nth-child(5) {
+  --WhoWeAre-offset: 6px;
+}
+
+.WhoWeAre__card:nth-child(2),
+.WhoWeAre__card:nth-child(4),
+.WhoWeAre__card:nth-child(6) {
+  --WhoWeAre-offset: -6px;
+}
+
+.WhoWeAre--visible .WhoWeAre__card {
+  animation: WhoWeAreCardAppear 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--WhoWeAre-delay);
+}
+
+@keyframes WhoWeAreCardAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(25px + var(--WhoWeAre-offset, 0px))) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(var(--WhoWeAre-offset, 0px)) scale(1);
+  }
+}
+
+.WhoWeAre__card:hover {
+  transform: translateY(calc(var(--WhoWeAre-offset, 0px) - 6px)) scale(1.01);
+  box-shadow: 0 16px 34px rgba(11, 33, 84, 0.14);
+}
+
+/* =========================================================
+   ICON WRAPPER & ICON
+========================================================= */
+
+.WhoWeAre__icon-wrapper {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 66px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #fff8eb;
+  border: 1px solid rgba(217, 119, 6, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.WhoWeAre__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.WhoWeAre__card:hover .WhoWeAre__icon-wrapper {
+  background: rgba(255, 253, 249, 0.2);
+  border-color: rgba(255, 253, 249, 0.4);
+}
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.WhoWeAre__card-content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  flex: 1;
+}
+
+.WhoWeAre__card-title {
+  margin: 0 0 8px;
+  color: var(--WhoWeAre-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.WhoWeAre__card-description {
+  margin: 0;
+  color: var(--WhoWeAre-description);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  transition: color 0.3s ease;
+}
+
+/* =========================================================
+   LOGO-MATCHED CARD THEMES
+========================================================= */
+
+.WhoWeAre__card--navy .WhoWeAre__icon {
+  color: var(--WhoWeAre-navy);
+}
+.WhoWeAre__card--navy:hover {
+  background: linear-gradient(135deg, var(--WhoWeAre-navy) 0%, #14367d 100%);
+  border-color: var(--WhoWeAre-saffron);
+  box-shadow: 0 18px 35px rgba(11, 33, 84, 0.26);
+}
+
+.WhoWeAre__card--gold .WhoWeAre__icon {
+  color: var(--WhoWeAre-gold);
+}
+.WhoWeAre__card--gold:hover {
+  background: linear-gradient(135deg, var(--WhoWeAre-gold) 0%, #b45309 100%);
+  border-color: #fffdf9;
+  box-shadow: 0 18px 35px rgba(217, 119, 6, 0.28);
+}
+
+.WhoWeAre__card--terracotta .WhoWeAre__icon {
+  color: var(--WhoWeAre-terracotta);
+}
+.WhoWeAre__card--terracotta:hover {
+  background: linear-gradient(135deg, var(--WhoWeAre-terracotta) 0%, #962b0b 100%);
+  border-color: var(--WhoWeAre-saffron);
+  box-shadow: 0 18px 35px rgba(184, 59, 20, 0.28);
+}
+
+.WhoWeAre__card--saffron .WhoWeAre__icon {
+  color: #b45309;
+}
+.WhoWeAre__card--saffron:hover {
+  background: linear-gradient(135deg, #d97706 0%, var(--WhoWeAre-saffron) 100%);
+  border-color: var(--WhoWeAre-navy);
+  box-shadow: 0 18px 35px rgba(217, 119, 6, 0.26);
+}
+
+.WhoWeAre__card--ocean .WhoWeAre__icon {
+  color: var(--WhoWeAre-ocean);
+}
+.WhoWeAre__card--ocean:hover {
+  background: linear-gradient(135deg, var(--WhoWeAre-ocean) 0%, #0369a1 100%);
+  border-color: var(--WhoWeAre-saffron);
+  box-shadow: 0 18px 35px rgba(2, 132, 199, 0.26);
+}
+
+.WhoWeAre__card--amber .WhoWeAre__icon {
+  color: var(--WhoWeAre-amber);
+}
+.WhoWeAre__card--amber:hover {
+  background: linear-gradient(135deg, var(--WhoWeAre-amber) 0%, var(--WhoWeAre-terracotta) 100%);
+  border-color: var(--WhoWeAre-saffron);
+  box-shadow: 0 18px 35px rgba(194, 65, 12, 0.26);
+}
+
+.WhoWeAre__card:hover .WhoWeAre__icon {
+  color: #ffffff;
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.WhoWeAre__card:hover .WhoWeAre__card-title,
+.WhoWeAre__card:hover .WhoWeAre__card-description {
+  color: #ffffff;
+}
+
+.WhoWeAre__card:hover .WhoWeAre__card-title {
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   BUSINESS INFORMATION
+========================================================= */
+
+.WhoWeAre__business-info {
+  max-width: 1050px;
+  margin: 48px auto 0;
+  padding: 28px 32px;
+  background: linear-gradient(135deg, #fff8eb 0%, #ffffff 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.28);
+  border-top: 3px solid var(--WhoWeAre-gold);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.06);
+  text-align: center;
+}
+
+.WhoWeAre__business-info h3 {
+  margin: 0 0 12px;
+  color: var(--WhoWeAre-navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.WhoWeAre__business-info p {
+  margin: 8px 0;
+  color: var(--WhoWeAre-description);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.WhoWeAre__business-info strong {
+  color: var(--WhoWeAre-navy);
+  font-weight: 700;
+}
+
+.WhoWeAre__business-info a {
+  color: var(--WhoWeAre-terracotta);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.WhoWeAre__business-info a:hover {
+  color: var(--WhoWeAre-navy);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+========================================================= */
+
+@media (max-width: 1200px) {
+  .WhoWeAre__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 26px;
+  }
+}
+
+@media (max-width: 650px) {
+  .WhoWeAre {
+    padding: 44px 0 52px;
+  }
+
+  .WhoWeAre__container {
+    width: calc(100% - 24px);
+  }
+
+  .WhoWeAre__title {
+    font-size: 30px;
+  }
+
+  .WhoWeAre__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .WhoWeAre__card:nth-child(n) {
+    --WhoWeAre-offset: 0px;
+  }
+
+  .WhoWeAre__card {
+    height: auto;
+    min-height: 120px;
+    padding: 16px 18px;
+  }
+
+  .WhoWeAre__business-info {
+    padding: 22px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .WhoWeAre *,
+  .WhoWeAre *::before,
+  .WhoWeAre *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

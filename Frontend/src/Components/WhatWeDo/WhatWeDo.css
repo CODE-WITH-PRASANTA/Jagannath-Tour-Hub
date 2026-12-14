@@ -1,0 +1,572 @@
+/* =========================================================
+   WHAT WE DO — JAGANNATH TOUR & HUB (PURI & ODISHA)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.WhatWeDo {
+  --WhatWeDo-navy: #0b2154;
+  --WhatWeDo-navy-dark: #07163a;
+  --WhatWeDo-gold: #d97706;
+  --WhatWeDo-saffron: #f59e0b;
+  --WhatWeDo-terracotta: #b83b14;
+  --WhatWeDo-ivory: #fffdf9;
+  --WhatWeDo-warm: #fff6e6;
+  --WhatWeDo-text: #0b2154;
+  --WhatWeDo-description: #4a586e;
+
+  width: 100%;
+  background: var(--WhatWeDo-ivory);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.WhatWeDo *,
+.WhatWeDo *::before,
+.WhatWeDo *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   MAIN CONTAINER (ATTRACTIVE PROPORTIONED SPLIT)
+========================================================= */
+
+.WhatWeDo__container {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(340px, 40%) minmax(0, 60%);
+  align-items: center;
+}
+
+/* =========================================================
+   IMAGE SIDE
+========================================================= */
+
+.WhatWeDo__image-side {
+  position: relative;
+  width: 100%;
+  padding: 28px;
+  overflow: hidden;
+  background: var(--WhatWeDo-ivory);
+}
+
+.WhatWeDo__image-wrapper {
+  position: relative;
+  width: 100%;
+  max-height: 540px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 22px;
+  border: 2px solid rgba(217, 119, 6, 0.25);
+  box-shadow: 0 18px 42px rgba(11, 33, 84, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--WhatWeDo-warm);
+  contain: layout paint;
+}
+
+.WhatWeDo__main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1);
+  opacity: 1;
+  animation: WhatWeDoImageAppear 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  transition: transform 0.6s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (min-width: 1101px) {
+  .WhatWeDo__image-side:hover .WhatWeDo__main-image {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes WhatWeDoImageAppear {
+  from {
+    opacity: 0.35;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.WhatWeDo__image-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 22, 58, 0.04),
+    rgba(7, 22, 58, 0.14)
+  );
+  z-index: 2;
+}
+
+/* =========================================================
+   RIGHT CONTENT
+========================================================= */
+
+.WhatWeDo__content {
+  width: 100%;
+  min-width: 0;
+  background: var(--WhatWeDo-ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.WhatWeDo__content-inner {
+  width: min(calc(100% - 48px), 840px);
+  margin: 0 auto;
+  padding: 36px 0;
+}
+
+/* =========================================================
+   TOP LABEL (SIMPLE & CLEAN)
+========================================================= */
+
+.WhatWeDo__label {
+  width: fit-content;
+  height: 32px;
+  padding: 0 16px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff4e0;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 999px;
+}
+
+.WhatWeDo__label span {
+  color: var(--WhatWeDo-terracotta);
+  font-family: "Plus Jakarta Sans", "Outfit", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* =========================================================
+   TOP MAIN HEADING (ATTRACTIVE & CLEAN)
+========================================================= */
+
+.WhatWeDo__heading {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 14px;
+  color: var(--WhatWeDo-text);
+  text-align: center;
+  font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(28px, 2.5vw, 37px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+}
+
+.WhatWeDo__heading span {
+  color: var(--WhatWeDo-terracotta);
+  font-weight: 800;
+}
+
+/* =========================================================
+   TOP INTRO TEXT (SOFT & READABLE)
+========================================================= */
+
+.WhatWeDo__intro {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 8px;
+  color: #526076;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.WhatWeDo__intro strong {
+  color: var(--WhatWeDo-navy);
+  font-weight: 700;
+}
+
+/* =========================================================
+   ACTIVITY AREA (UNCHANGED)
+========================================================= */
+
+.WhatWeDo__activity-area {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* =========================================================
+   CATEGORIES (UNCHANGED)
+========================================================= */
+
+.WhatWeDo__categories {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.WhatWeDo__category {
+  position: relative;
+  width: 100%;
+  height: 54px;
+  min-height: 54px;
+  padding: 4px 16px 4px 5px;
+  border: 1.5px solid rgba(217, 119, 6, 0.24);
+  border-radius: 50px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--WhatWeDo-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(11, 33, 84, 0.04);
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.WhatWeDo__category:hover {
+  transform: translateX(3px);
+  border-color: var(--WhatWeDo-gold);
+  background: var(--WhatWeDo-warm);
+  box-shadow: 0 7px 18px rgba(217, 119, 6, 0.14);
+}
+
+.WhatWeDo__category--active {
+  background: linear-gradient(135deg, var(--WhatWeDo-navy) 0%, #14367d 100%);
+  border-color: var(--WhatWeDo-saffron);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 33, 84, 0.24);
+}
+
+.WhatWeDo__category--active:hover {
+  background: linear-gradient(135deg, var(--WhatWeDo-navy) 0%, #14367d 100%);
+  border-color: var(--WhatWeDo-saffron);
+  color: #ffffff;
+}
+
+.WhatWeDo__category-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--WhatWeDo-warm);
+  color: var(--WhatWeDo-terracotta);
+  font-size: 17px;
+  transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.WhatWeDo__category--active .WhatWeDo__category-icon {
+  background: rgba(245, 158, 11, 0.24);
+  color: var(--WhatWeDo-saffron);
+}
+
+.WhatWeDo__category-name {
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   DETAILS (UNCHANGED)
+========================================================= */
+
+.WhatWeDo__details {
+  min-width: 0;
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid rgba(217, 119, 6, 0.2);
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.06);
+  animation: WhatWeDoDetailsAppear 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes WhatWeDoDetailsAppear {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.WhatWeDo__details-title {
+  margin: 0 0 10px;
+  color: var(--WhatWeDo-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.25px;
+}
+
+.WhatWeDo__details-description {
+  margin: 0 0 16px;
+  color: var(--WhatWeDo-description);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.WhatWeDo__features {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 10px;
+  margin-bottom: 20px;
+}
+
+.WhatWeDo__feature {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--WhatWeDo-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.WhatWeDo__feature-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--WhatWeDo-terracotta), var(--WhatWeDo-gold));
+  transition: transform 0.25s ease;
+}
+
+.WhatWeDo__feature:hover .WhatWeDo__feature-dot {
+  transform: scale(1.25);
+}
+
+/* =========================================================
+   ACTIONS & BUTTONS (UNCHANGED)
+========================================================= */
+
+.WhatWeDo__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.WhatWeDo__availability-button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--WhatWeDo-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(11, 33, 84, 0.2);
+  transition: background 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.WhatWeDo__availability-button:hover {
+  background: linear-gradient(135deg, var(--WhatWeDo-terracotta) 0%, var(--WhatWeDo-gold) 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(184, 59, 20, 0.28);
+}
+
+.WhatWeDo__availability-button svg {
+  font-size: 12px;
+  color: var(--WhatWeDo-saffron);
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+.WhatWeDo__availability-button:hover svg {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.WhatWeDo__watch-button {
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--WhatWeDo-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.28s ease;
+}
+
+.WhatWeDo__watch-button:hover {
+  color: var(--WhatWeDo-terracotta);
+}
+
+.WhatWeDo__play-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1.5px solid rgba(217, 119, 6, 0.45);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--WhatWeDo-terracotta);
+  background: var(--WhatWeDo-warm);
+  font-size: 11px;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.WhatWeDo__watch-button:hover .WhatWeDo__play-icon {
+  background: linear-gradient(135deg, var(--WhatWeDo-terracotta), var(--WhatWeDo-gold));
+  border-color: var(--WhatWeDo-saffron);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.WhatWeDo__watch-text {
+  white-space: nowrap;
+}
+
+.WhatWeDo__category:focus-visible,
+.WhatWeDo__watch-button:focus-visible,
+.WhatWeDo__availability-button:focus-visible {
+  outline: 3px solid rgba(217, 119, 6, 0.4);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   TABLET & MOBILE BREAKPOINTS
+========================================================= */
+
+@media (max-width: 1100px) {
+  .WhatWeDo__container {
+    grid-template-columns: 1fr;
+  }
+
+  .WhatWeDo__image-side {
+    padding: 24px 24px 0;
+  }
+
+  .WhatWeDo__image-wrapper {
+    max-width: 440px;
+    max-height: 440px;
+  }
+
+  .WhatWeDo__content-inner {
+    width: min(calc(100% - 48px), 820px);
+    padding: 28px 0 48px;
+  }
+
+  .WhatWeDo__activity-area {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .WhatWeDo__categories {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .WhatWeDo__image-side {
+    padding: 18px 16px 0;
+  }
+
+  .WhatWeDo__image-wrapper {
+    max-width: 340px;
+    max-height: 340px;
+    border-radius: 18px;
+  }
+
+  .WhatWeDo__content-inner {
+    width: calc(100% - 32px);
+    padding: 22px 0 38px;
+  }
+
+  .WhatWeDo__heading {
+    font-size: 26px;
+  }
+
+  .WhatWeDo__categories {
+    grid-template-columns: 1fr;
+  }
+
+  .WhatWeDo__details {
+    padding: 16px;
+  }
+
+  .WhatWeDo__features {
+    grid-template-columns: 1fr;
+  }
+
+  .WhatWeDo__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .WhatWeDo__availability-button,
+  .WhatWeDo__watch-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .WhatWeDo *,
+  .WhatWeDo *::before,
+  .WhatWeDo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

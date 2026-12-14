@@ -1,0 +1,361 @@
+/* =========================================================
+   BOOK TRIP SECTION - JAGANNATH TOUR & HUB (PURI)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.BookTrip {
+  --bt-navy: #0b2154;
+  --bt-navy-deep: #07163a;
+  --bt-gold: #d97706;
+  --bt-saffron: #f59e0b;
+  --bt-terracotta: #b83b14;
+  --bt-ivory: #fffdf9;
+  --bt-warm: #fff7eb;
+  --bt-text-body: #4a586e;
+
+  width: 100%;
+  padding: 48px 20px;
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(217, 119, 6, 0.06),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(11, 33, 84, 0.05),
+      transparent 30%
+    ),
+    var(--bt-ivory);
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: var(--bt-navy);
+}
+
+.BookTrip *,
+.BookTrip *::before,
+.BookTrip *::after {
+  box-sizing: border-box;
+}
+
+.BookTrip-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   Grid Layout & Card Styles
+   ========================================================= */
+.BookTrip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.BookTrip-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(217, 119, 6, 0.22);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(11, 33, 84, 0.06);
+  transition:
+    transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    border-color 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.BookTrip-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--bt-gold);
+  box-shadow: 0 20px 40px rgba(11, 33, 84, 0.14);
+}
+
+.BookTrip-imageContainer {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background-color: var(--bt-navy-deep);
+}
+
+.BookTrip-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease-in-out;
+}
+
+.BookTrip-card:hover .BookTrip-image {
+  animation: pulseZoom 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.BookTrip-durationBadge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(135deg, var(--bt-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(7, 22, 58, 0.25);
+  z-index: 2;
+}
+
+.BookTrip-locationTag {
+  position: absolute;
+  top: 47px;
+  left: 15px;
+  background: rgba(255, 253, 249, 0.96);
+  color: var(--bt-navy);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(7, 22, 58, 0.12);
+  z-index: 2;
+}
+
+.BookTrip-tagIcon {
+  color: var(--bt-terracotta);
+  font-size: 0.8rem;
+}
+
+.BookTrip-content {
+  padding: 22px 20px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.BookTrip-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bt-navy);
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  min-height: 44px;
+  transition: color 0.25s ease;
+}
+
+.BookTrip-card:hover .BookTrip-title {
+  color: var(--bt-terracotta);
+}
+
+.BookTrip-routeTicker {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  margin-bottom: 12px;
+  padding: 5px 0;
+  background: var(--bt-warm);
+  border-radius: 6px;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.BookTrip-routeTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  animation: scrollRoute 14s linear infinite;
+}
+
+.BookTrip-cityName {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bt-navy);
+  letter-spacing: 0.5px;
+}
+
+.BookTrip-arrow {
+  color: var(--bt-gold);
+  font-size: 0.7rem;
+}
+
+@keyframes scrollRoute {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.BookTrip-divider {
+  height: 1px;
+  background-color: rgba(217, 119, 6, 0.18);
+  margin-bottom: 16px;
+}
+
+.BookTrip-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.BookTrip-priceBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.BookTrip-priceLabel {
+  font-size: 0.7rem;
+  color: var(--bt-text-body);
+  font-weight: 500;
+}
+
+.BookTrip-priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.BookTrip-currentPrice {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--bt-terracotta);
+}
+
+.BookTrip-oldPrice {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+.BookTrip-taxInfo {
+  font-size: 0.65rem;
+  color: var(--bt-text-body);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.BookTrip-btn {
+  background: linear-gradient(135deg, var(--bt-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 5px 14px rgba(11, 33, 84, 0.22);
+}
+
+.BookTrip-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--bt-terracotta) 0%, var(--bt-gold) 100%);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.BookTrip-btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.BookTrip-btn:hover {
+  box-shadow: 0 8px 20px rgba(184, 59, 20, 0.3);
+  transform: translateY(-2px);
+}
+
+.BookTrip-btnIcon {
+  font-size: 0.8rem;
+  color: var(--bt-saffron);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.BookTrip-btn:hover .BookTrip-btnIcon {
+  color: #ffffff;
+  transform: translateX(3px) rotate(-10deg);
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 1200px) {
+  .BookTrip-searchForm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .BookTrip-searchBtn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .BookTrip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .BookTrip-searchForm {
+    grid-template-columns: 1fr;
+  }
+
+  .BookTrip-searchBtn {
+    grid-column: span 1;
+  }
+
+  .BookTrip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .BookTrip-card {
+    max-width: 100%;
+  }
+
+  .BookTrip-searchCard {
+    padding: 12px;
+  }
+}

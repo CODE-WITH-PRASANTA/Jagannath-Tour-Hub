@@ -1,0 +1,462 @@
+/* =========================================================
+   HURRY UP / SPECIAL DEALS - JAGANNATH TOUR & HUB (PURI)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.hurryup-section {
+  --brand-navy: #0b2154;
+  --brand-navy-deep: #07163a;
+  --brand-gold: #d97706;
+  --brand-saffron: #f59e0b;
+  --brand-terracotta: #b83b14;
+  --bg-ivory: #fffdf9;
+  --surface-warm: #fff7eb;
+
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(217, 119, 6, 0.06),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 88% 85%,
+      rgba(11, 33, 84, 0.05),
+      transparent 30%
+    ),
+    var(--bg-ivory);
+  padding: 85px 24px 105px 24px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--brand-navy);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hurryup-section *,
+.hurryup-section *::before,
+.hurryup-section *::after {
+  box-sizing: border-box;
+}
+
+.hurryup-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Background Pine Tree Illustration */
+.bg-trees-art {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+  width: 90px;
+  opacity: 0.55;
+  color: var(--brand-gold);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ================= HEADER ================= */
+.hurryup-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.hurryup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-terracotta);
+  background: var(--surface-warm);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.badge-arrow,
+.badge-sparkle {
+  font-size: 16px;
+  color: var(--brand-gold);
+}
+
+.hurryup-main-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--brand-navy);
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.hurryup-main-title span {
+  color: var(--brand-terracotta);
+}
+
+/* ================= 3-COLUMN DEALS GRID ================= */
+.deals-grid {
+  display: grid;
+  grid-template-columns: 290px 1.4fr 340px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Base Card Styling */
+.deal-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--brand-navy-deep);
+  border: 1.5px solid rgba(217, 119, 6, 0.25);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand-saffron);
+  box-shadow: 0 18px 38px rgba(11, 33, 84, 0.18);
+}
+
+.card-img-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.deal-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.deal-card:hover .deal-bg-img {
+  transform: scale(1.06);
+}
+
+/* ================= 1. LEFT CARD (TALL, ROYAL NAVY + GOLD) ================= */
+.card-tall-left {
+  height: 480px;
+}
+
+.inner-border-line {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 120px;
+  border: 1px solid rgba(255, 253, 249, 0.45);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.green-torn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--brand-navy) 0%, #14367d 100%);
+  border-top: 2px solid rgba(245, 158, 11, 0.5);
+  padding: 0 20px 24px 20px;
+  text-align: center;
+  z-index: 2;
+}
+
+.torn-paper-svg {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  display: block;
+}
+
+.green-torn .script-subtitle {
+  color: #fde68a;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 600;
+  display: block;
+  margin-top: -6px;
+}
+
+.green-torn .discount-title {
+  color: var(--brand-saffron);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 2px 0 6px 0;
+}
+
+.green-torn .deal-action-text {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ================= 2. MIDDLE COLUMN (2 CARDS) ================= */
+.middle-stacked-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  height: 480px;
+}
+
+/* Card Mid Top (Terracotta Vermilion Band) */
+.card-mid-top {
+  flex: 1;
+}
+
+.brown-torn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--brand-terracotta) 0%, #962b0b 100%);
+  border-top: 2px solid rgba(251, 191, 36, 0.5);
+  padding: 0 22px 18px 22px;
+  z-index: 2;
+}
+
+.horizontal-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -4px;
+}
+
+.brown-torn .script-subtitle {
+  color: #fde68a;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  display: block;
+}
+
+.brown-torn .location-heading {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.round-badge-disc {
+  background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-saffron) 100%);
+  color: var(--brand-navy-deep);
+  border: 1.5px solid #fffdf9;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(7, 22, 58, 0.25);
+}
+
+.round-badge-disc span {
+  font-size: 14px;
+}
+
+.round-badge-disc small {
+  font-size: 10px;
+}
+
+/* Card Mid Bottom (Deep Royal Navy Panel) */
+.card-mid-bottom {
+  flex: 1;
+  background: linear-gradient(135deg, var(--brand-navy-deep) 0%, var(--brand-navy) 100%);
+  flex-direction: row;
+}
+
+.curve-right-img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 48%;
+  height: 100%;
+  border-radius: 65% 0 0 50% / 50% 0 0 50%;
+  z-index: 1;
+}
+
+.dark-green-panel {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 58%;
+}
+
+.dark-green-panel .script-subtitle {
+  color: #fde68a;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+}
+
+.panel-heading {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 2px 0 6px 0;
+}
+
+.yellow-accent {
+  color: var(--brand-saffron);
+}
+
+.panel-sub {
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.btn-pill-orange {
+  background: linear-gradient(135deg, var(--brand-terracotta) 0%, var(--brand-gold) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 253, 249, 0.35);
+  padding: 8px 22px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(184, 59, 20, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-pill-orange:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(217, 119, 6, 0.38);
+}
+
+/* ================= 3. RIGHT CARD (SAFFRON GOLD BANNER + IMAGE) ================= */
+.card-tall-right {
+  height: 480px;
+  background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-saffron) 100%);
+}
+
+.yellow-top-banner {
+  position: relative;
+  padding: 24px 22px 35px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+.torn-paper-bottom-svg {
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+.banner-text-left .script-subtitle {
+  color: var(--brand-terracotta);
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  display: block;
+}
+
+.banner-heading {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--brand-navy-deep);
+  line-height: 1.1;
+  margin: 2px 0 2px 0;
+}
+
+.banner-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-navy);
+}
+
+.btn-green-book {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  border: 1.5px solid #fffdf9;
+  padding: 9px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(7, 22, 58, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-green-book:hover {
+  background: linear-gradient(135deg, var(--brand-terracotta) 0%, #962b0b 100%);
+  transform: translateY(-2px);
+}
+
+.bottom-img-half {
+  height: 62%;
+  margin-top: auto;
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+@media (max-width: 1080px) {
+  .deals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-tall-left {
+    height: 420px;
+  }
+
+  .middle-stacked-col {
+    height: 420px;
+  }
+
+  .card-tall-right {
+    grid-column: span 2;
+    height: 380px;
+  }
+
+  .bottom-img-half {
+    height: 55%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hurryup-section {
+    padding: 60px 16px 70px 16px;
+  }
+
+  .hurryup-main-title {
+    font-size: 30px;
+  }
+
+  .deals-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-tall-left,
+  .middle-stacked-col,
+  .card-tall-right {
+    grid-column: auto;
+    height: 380px;
+  }
+
+  .card-mid-bottom {
+    min-height: 180px;
+  }
+}

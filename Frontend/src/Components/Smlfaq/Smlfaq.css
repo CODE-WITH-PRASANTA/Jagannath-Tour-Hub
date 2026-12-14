@@ -1,0 +1,538 @@
+/* =========================================================
+   SML FAQ SECTION — JAGANNATH TOUR & HUB (PURI & ODISHA)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.smlfaq-section {
+  --fq-navy: #0b2154;
+  --fq-navy-deep: #07163a;
+  --fq-gold: #d97706;
+  --fq-saffron: #f59e0b;
+  --fq-terracotta: #b83b14;
+  --fq-ivory: #fffdf9;
+  --fq-warm: #fff7eb;
+  --fq-black: #0b2154;
+  --fq-white: #ffffff;
+  --fq-gray-bg: #fff7eb;
+  --fq-gray-soft: #ffefd4;
+  --fq-gray-border: rgba(217, 119, 6, 0.24);
+  --fq-text-main: #0b2154;
+  --fq-text-muted: #4a586e;
+
+  width: 100%;
+  padding: 75px 24px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(217, 119, 6, 0.08),
+      transparent 38%
+    ),
+    var(--fq-ivory);
+  color: var(--fq-text-main);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+.smlfaq-section *,
+.smlfaq-section *::before,
+.smlfaq-section *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.smlfaq-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.smlfaq-header {
+  max-width: 850px;
+  margin: 0 auto 30px;
+  text-align: center;
+  animation: fqFadeInUp 0.8s ease both;
+}
+
+.smlfaq-subtitle {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--fq-warm);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--fq-terracotta);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.smlfaq-title {
+  max-width: 850px;
+  margin: 0 auto;
+  color: var(--fq-black);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.smlfaq-title span {
+  color: var(--fq-terracotta);
+}
+
+.smlfaq-title-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.smlfaq-title-line span {
+  width: 60px;
+  height: 2px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent, var(--fq-gold));
+}
+
+.smlfaq-title-line span:last-child {
+  background: linear-gradient(90deg, var(--fq-gold), transparent);
+}
+
+.smlfaq-title-line i {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 50%;
+  background: var(--fq-terracotta);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.16);
+}
+
+.smlfaq-description {
+  max-width: 720px;
+  margin: 20px auto 0;
+  color: var(--fq-text-muted);
+  font-size: 15.5px;
+  line-height: 1.75;
+  font-weight: 450;
+}
+
+.smlfaq-description strong {
+  color: var(--fq-navy);
+}
+
+/* =========================================================
+   INTRO CONTENT
+========================================================= */
+
+.smlfaq-intro {
+  max-width: 960px;
+  margin: 0 auto 42px;
+  padding: 28px 32px;
+  border: 1.5px solid var(--fq-gray-border);
+  border-top: 3px solid var(--fq-gold);
+  border-radius: 14px;
+  background: var(--fq-white);
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.05);
+}
+
+.smlfaq-intro p {
+  margin: 0 0 12px;
+  color: var(--fq-text-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.smlfaq-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.smlfaq-intro strong {
+  color: var(--fq-black);
+  font-weight: 700;
+}
+
+/* =========================================================
+   FAQ GRID
+========================================================= */
+
+.smlfaq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+/* =========================================================
+   FAQ ITEM
+========================================================= */
+
+.smlfaq-item {
+  position: relative;
+  border: 1.5px solid var(--fq-gray-border);
+  border-radius: 13px;
+  background: var(--fq-white);
+  box-shadow: 0 4px 14px rgba(11, 33, 84, 0.04);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.smlfaq-item:hover {
+  border-color: var(--fq-gold);
+  box-shadow: 0 10px 24px rgba(11, 33, 84, 0.08);
+}
+
+.smlfaq-item-active {
+  border-color: var(--fq-gold);
+  background: linear-gradient(180deg, #ffffff, #fffcf5);
+  box-shadow:
+    0 12px 28px rgba(11, 33, 84, 0.09),
+    inset 3.5px 0 0 var(--fq-terracotta);
+}
+
+.smlfaq-item-active:hover {
+  border-color: var(--fq-gold);
+}
+
+/* =========================================================
+   QUESTION BUTTON
+========================================================= */
+
+.smlfaq-question-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.smlfaq-question-text {
+  color: var(--fq-black);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.smlfaq-item-active .smlfaq-question-text {
+  color: var(--fq-terracotta);
+}
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.smlfaq-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--fq-gray-border);
+  border-radius: 50%;
+  background: var(--fq-warm);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.smlfaq-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--fq-navy);
+  transition: transform 0.35s cubic-bezier(0.4, 0.2, 0.2, 1), color 0.25s ease;
+}
+
+.smlfaq-item-active .smlfaq-icon-wrapper {
+  border-color: var(--fq-saffron);
+  background: linear-gradient(135deg, var(--fq-navy) 0%, #14367d 100%);
+}
+
+.smlfaq-item-active .smlfaq-icon {
+  color: var(--fq-saffron);
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   ANSWER
+========================================================= */
+
+.smlfaq-answer-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.smlfaq-item-active .smlfaq-answer-wrapper {
+  grid-template-rows: 1fr;
+}
+
+.smlfaq-answer-inner {
+  overflow: hidden;
+}
+
+.smlfaq-answer-text {
+  margin: 0;
+  padding: 0 22px 22px;
+  color: var(--fq-text-muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+  font-weight: 450;
+}
+
+/* =========================================================
+   BOTTOM CONTENT
+========================================================= */
+
+.smlfaq-bottom-content {
+  max-width: 1000px;
+  margin: 55px auto 0;
+  padding: 36px 40px;
+  border: 1.5px solid var(--fq-gray-border);
+  border-top: 3px solid var(--fq-gold);
+  border-radius: 16px;
+  background: var(--fq-white);
+  box-shadow: 0 12px 28px rgba(11, 33, 84, 0.06);
+}
+
+.smlfaq-bottom-heading {
+  margin-bottom: 16px;
+}
+
+.smlfaq-bottom-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--fq-terracotta);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.smlfaq-bottom-heading h2 {
+  margin: 0;
+  color: var(--fq-black);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.smlfaq-bottom-heading h2 span {
+  color: var(--fq-terracotta);
+}
+
+.smlfaq-bottom-content > p {
+  margin: 0 0 13px;
+  color: var(--fq-text-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.smlfaq-bottom-content > p:last-of-type {
+  margin-bottom: 24px;
+}
+
+.smlfaq-bottom-content strong {
+  color: var(--fq-black);
+  font-weight: 700;
+}
+
+/* =========================================================
+   DESTINATION TAGS
+========================================================= */
+
+.smlfaq-destination-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.smlfaq-destination-list span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 999px;
+  background: var(--fq-warm);
+  color: var(--fq-black);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.smlfaq-destination-list span:hover {
+  border-color: var(--fq-saffron);
+  background: linear-gradient(135deg, var(--fq-navy) 0%, #14367d 100%);
+  color: var(--fq-white);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes fqFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 860px) {
+  .smlfaq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 640px) {
+  .smlfaq-section {
+    padding: 50px 16px;
+  }
+
+  .smlfaq-title {
+    font-size: 30px;
+    letter-spacing: -0.5px;
+  }
+
+  .smlfaq-description {
+    font-size: 14.5px;
+  }
+
+  .smlfaq-intro {
+    margin-bottom: 30px;
+    padding: 22px 19px;
+  }
+
+  .smlfaq-intro p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .smlfaq-grid {
+    gap: 13px;
+  }
+
+  .smlfaq-question-btn {
+    padding: 18px;
+  }
+
+  .smlfaq-question-text {
+    font-size: 14.5px;
+  }
+
+  .smlfaq-icon-wrapper {
+    width: 30px;
+    height: 30px;
+  }
+
+  .smlfaq-answer-text {
+    padding: 0 18px 18px;
+    font-size: 13.8px;
+    line-height: 1.7;
+  }
+
+  .smlfaq-bottom-content {
+    margin-top: 38px;
+    padding: 25px 20px;
+  }
+
+  .smlfaq-bottom-heading h2 {
+    font-size: 25px;
+  }
+
+  .smlfaq-bottom-content > p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .smlfaq-section {
+    padding: 42px 13px;
+  }
+
+  .smlfaq-title {
+    font-size: 27px;
+  }
+
+  .smlfaq-title-line span {
+    width: 42px;
+  }
+
+  .smlfaq-question-btn {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .smlfaq-question-text {
+    font-size: 14px;
+  }
+
+  .smlfaq-answer-text {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .smlfaq-destination-list {
+    gap: 7px;
+  }
+}
+
+.smlfaq-question-btn:focus-visible {
+  outline: 2px solid var(--fq-gold);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smlfaq-section *,
+  .smlfaq-section *::before,
+  .smlfaq-section *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,229 @@
+/* =========================================================
+   BLOGS DETAILS LEAVE COMMENT — JAGANNATH TOUR & HUB
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.BlogsDetailsLeave {
+  --bdl-navy: #0b2154;
+  --bdl-navy-deep: #07163a;
+  --bdl-gold: #d97706;
+  --bdl-saffron: #f59e0b;
+  --bdl-terracotta: #b83b14;
+  --bdl-ivory: #fffdf9;
+  --bdl-warm: #fff7eb;
+  --bdl-text-body: #4a586e;
+
+  width: 50%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 44px 24px;
+  box-sizing: border-box;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(217, 119, 6, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 88% 85%,
+      rgba(11, 33, 84, 0.06),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #fff8eb 0%, #fffdf9 50%, #fff6e6 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(11, 33, 84, 0.07);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.BlogsDetailsLeave *,
+.BlogsDetailsLeave *::before,
+.BlogsDetailsLeave *::after {
+  box-sizing: inherit;
+}
+
+.BlogsDetailsLeave-container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.BlogsDetailsLeave-heading {
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 800;
+  color: var(--bdl-navy);
+  margin: 0 0 28px 0;
+  letter-spacing: -0.5px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.BlogsDetailsLeave-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--bdl-gold), var(--bdl-terracotta));
+}
+
+.BlogsDetailsLeave-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.BlogsDetailsLeave-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.BlogsDetailsLeave-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.BlogsDetailsLeave-field-full {
+  width: 100%;
+}
+
+.BlogsDetailsLeave-label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--bdl-navy);
+  letter-spacing: 0.2px;
+}
+
+.BlogsDetailsLeave-input,
+.BlogsDetailsLeave-textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid rgba(217, 119, 6, 0.24);
+  border-radius: 8px;
+  padding: 15px 18px;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: var(--bdl-navy);
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(11, 33, 84, 0.03);
+}
+
+.BlogsDetailsLeave-input::placeholder,
+.BlogsDetailsLeave-textarea::placeholder {
+  color: #8c96a6;
+  font-weight: 400;
+}
+
+.BlogsDetailsLeave-input:hover,
+.BlogsDetailsLeave-textarea:hover {
+  border-color: rgba(217, 119, 6, 0.5);
+}
+
+.BlogsDetailsLeave-input:focus,
+.BlogsDetailsLeave-textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--bdl-gold);
+  box-shadow: 0 0 0 3.5px rgba(217, 119, 6, 0.16);
+}
+
+.BlogsDetailsLeave-textarea {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.6;
+}
+
+.BlogsDetailsLeave-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -4px;
+}
+
+.BlogsDetailsLeave-checkbox {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  accent-color: var(--bdl-terracotta);
+  border: 1.5px solid rgba(217, 119, 6, 0.4);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.BlogsDetailsLeave-checkbox-label {
+  font-size: 13.5px;
+  color: var(--bdl-text-body);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.BlogsDetailsLeave-checkbox-label:hover {
+  color: var(--bdl-navy);
+}
+
+.BlogsDetailsLeave-action {
+  margin-top: 10px;
+}
+
+.BlogsDetailsLeave-submit-btn {
+  background: linear-gradient(135deg, var(--bdl-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 8px;
+  padding: 15px 36px;
+  font-size: 15.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.28s ease;
+  box-shadow: 0 8px 20px rgba(11, 33, 84, 0.22);
+  display: inline-block;
+}
+
+.BlogsDetailsLeave-submit-btn:hover {
+  background: linear-gradient(135deg, var(--bdl-terracotta) 0%, var(--bdl-gold) 100%);
+  border-color: var(--bdl-saffron);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(184, 59, 20, 0.3);
+}
+
+.BlogsDetailsLeave-submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(184, 59, 20, 0.22);
+}
+
+@media (max-width: 1024px) {
+  .BlogsDetailsLeave {
+    width: 85%;
+  }
+}
+
+@media (max-width: 768px) {
+  .BlogsDetailsLeave {
+    width: 100%;
+    min-height: auto;
+    padding: 34px 16px;
+    border-radius: 14px;
+  }
+
+  .BlogsDetailsLeave-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .BlogsDetailsLeave-submit-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

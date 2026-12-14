@@ -1,0 +1,1014 @@
+/* ==========================================================================
+   Sedan Catalog — Jagannath Tour & Hub (Puri & Odisha)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================================== */
+
+.sedan-catalog {
+  --bg-ivory: #fffdf9;
+  --panel-bg: #ffffff;
+  --surface-warm: #fff7eb;
+  --text-primary: #0b2154;
+  --text-secondary: #4a586e;
+  --text-muted: #64748b;
+  --border-color: rgba(217, 119, 6, 0.24);
+  --navy: #0b2154;
+  --navy-deep: #07163a;
+  --gold: #d97706;
+  --saffron: #f59e0b;
+  --terracotta: #b83b14;
+  --accent: #0b2154;
+  --accent-gradient: linear-gradient(135deg, #0b2154 0%, #14367d 100%);
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  isolation: isolate;
+  padding: 76px 24px 92px;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(217, 119, 6, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 90% 20%, rgba(11, 33, 84, 0.06) 0%, transparent 42%),
+    var(--bg-ivory);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sedan-catalog *,
+.sedan-catalog *::before,
+.sedan-catalog *::after {
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------------------------------
+   Header & Agency Profile Showcase
+   ------------------------------------------------------------------------- */
+
+.sedan-catalog__header {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto 54px;
+  text-align: center;
+}
+
+.sedan-catalog__badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  margin-bottom: 16px;
+  background: var(--surface-warm);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-radius: 99px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--terracotta);
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+}
+
+.sedan-catalog__title {
+  margin: 0 0 16px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 3.4vw + 0.7rem, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sedan-catalog__title span {
+  color: var(--terracotta);
+}
+
+.sedan-catalog__desc {
+  max-width: 720px;
+  margin: 0 auto 26px;
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.sedan-catalog__desc strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.sedan-catalog__business-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  border: 1.5px solid var(--border-color);
+  border-top: 3px solid var(--gold);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(11, 33, 84, 0.06);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.info-item span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.phone-highlight {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: 0.02em;
+}
+
+/* -------------------------------------------------------------------------
+   Car Grid & Interactive Cards
+   ------------------------------------------------------------------------- */
+
+.car-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.car-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 20px 20px 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(11, 33, 84, 0.06);
+  opacity: 0;
+  transform: translateY(24px);
+  animation: cardRise 0.65s var(--ease-premium) forwards;
+  animation-delay: calc(var(--stagger) * 0.08s);
+  transition: transform 0.4s var(--ease-premium), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.car-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--gold), var(--terracotta), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.car-card:hover::before,
+.car-card:focus-visible::before {
+  opacity: 1;
+}
+
+.car-card:hover,
+.car-card:focus-visible {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 22px 44px -12px rgba(11, 33, 84, 0.16);
+}
+
+.car-card:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+.car-card__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(255, 253, 249, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.car-card__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.car-card__frame {
+  position: relative;
+  height: 160px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  background: linear-gradient(145deg, #fff7eb, #ffefd4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.car-card__glow {
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 70%);
+  opacity: 0.55;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.car-card:hover .car-card__glow {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.car-card__image {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 12px 24px -8px rgba(11, 33, 84, 0.16);
+  transition: transform 0.5s var(--ease-premium);
+}
+
+.car-card:hover .car-card__image {
+  transform: scale(1.06) translateY(-2px);
+}
+
+.car-card__name {
+  margin: 0 0 12px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.car-card__specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(217, 119, 6, 0.22);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.spec-row__value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.car-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.car-card__price {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card__price-amount {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--terracotta);
+}
+
+/* -------------------------------------------------------------------------
+   Action Button Styling
+   ------------------------------------------------------------------------- */
+
+.book-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  border-radius: 99px;
+  padding: 10px 20px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(11, 33, 84, 0.35);
+  transition: transform 0.3s var(--ease-premium), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.book-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.book-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(184, 59, 20, 0.42);
+}
+
+.book-btn:hover::after {
+  opacity: 1;
+}
+
+.book-btn svg {
+  position: relative;
+  z-index: 1;
+  color: var(--saffron);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.book-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.book-btn:hover svg {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.book-btn--lg {
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+}
+
+/* -------------------------------------------------------------------------
+   Pagination Bar
+   ------------------------------------------------------------------------- */
+
+.pagination {
+  margin-top: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.pagination__btn {
+  padding: 10px 22px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border-color);
+  background: var(--panel-bg);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-premium);
+  box-shadow: 0 4px 12px rgba(11, 33, 84, 0.05);
+}
+
+.pagination__btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+  color: #ffffff;
+  border-color: var(--terracotta);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px rgba(184, 59, 20, 0.35);
+}
+
+.pagination__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination__indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(217, 119, 6, 0.28);
+  cursor: pointer;
+  transition: all 0.35s var(--ease-premium);
+}
+
+.pagination__dot.active {
+  background: linear-gradient(90deg, var(--terracotta), var(--gold));
+  transform: scale(1.2);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   Showroom Stage Modal
+   ------------------------------------------------------------------------- */
+
+.car-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.car-stage--open {
+  pointer-events: auto;
+}
+
+.car-stage__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 22, 58, 0.65);
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: opacity 0.4s var(--ease-premium), backdrop-filter 0.4s var(--ease-premium);
+}
+
+.car-stage--open .car-stage__backdrop {
+  opacity: 1;
+  backdrop-filter: blur(8px);
+}
+
+.car-stage__panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: 0 40px 80px -20px rgba(7, 22, 58, 0.35);
+  opacity: 0;
+  transform: translateY(24px) scale(0.95);
+  transition: opacity 0.4s var(--ease-premium), transform 0.4s var(--ease-premium);
+}
+
+.car-stage--open .car-stage__panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.car-stage__close,
+.booking-modal__close {
+  cursor: pointer;
+}
+
+.car-stage__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--surface-warm);
+  color: var(--text-primary);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.3s ease;
+}
+
+.car-stage__close:hover {
+  background: var(--terracotta);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.car-stage__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, #fff7eb, #fffdf9);
+  border-right: 1px solid var(--border-color);
+}
+
+.car-stage__spotlight {
+  position: absolute;
+  top: 15%;
+  width: 60%;
+  height: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.car-stage__ring {
+  position: absolute;
+  bottom: 20%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, var(--border-color));
+  animation: ringSpin 15s linear infinite;
+  pointer-events: none;
+}
+
+.car-stage__turntable {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  touch-action: none;
+  cursor: grab;
+  perspective: 1000px;
+}
+
+.car-stage__turntable:active {
+  cursor: grabbing;
+}
+
+.car-stage__figure {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.car-stage__image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -12px rgba(11, 33, 84, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+.car-stage__shadow {
+  margin: 12px auto 0;
+  width: 60%;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(11, 33, 84, 0.24), transparent 75%);
+}
+
+.car-stage__hint {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.car-stage__info {
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.car-stage__eyebrow {
+  margin: 0 0 6px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--terracotta);
+  text-transform: uppercase;
+}
+
+.car-stage__name {
+  margin: 0 0 20px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 1.85rem;
+  color: var(--text-primary);
+}
+
+.car-stage__specs {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.car-stage__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.car-stage__price .car-card__price-amount {
+  font-size: 1.5rem;
+}
+
+/* -------------------------------------------------------------------------
+   Booking Modal & Wizard
+   ------------------------------------------------------------------------- */
+
+.booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.booking-modal-overlay--open {
+  pointer-events: auto;
+}
+
+.booking-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 22, 58, 0.65);
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: opacity 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.booking-modal-overlay--open .booking-modal-backdrop {
+  opacity: 1;
+  backdrop-filter: blur(6px);
+}
+
+.booking-modal-container {
+  position: relative;
+  background: var(--bg-ivory);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 30px 60px -15px rgba(7, 22, 58, 0.35);
+  z-index: 2;
+  border: 1.5px solid var(--border-color);
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.35s var(--ease-premium), transform 0.35s var(--ease-premium);
+}
+
+.booking-modal-overlay--open .booking-modal-container {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.booking-modal__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: all 0.25s ease;
+}
+
+.booking-modal__close:hover {
+  background: var(--terracotta);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.booking-modal__eyebrow {
+  margin: 0 0 4px;
+  text-align: center;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--terracotta);
+  text-transform: uppercase;
+}
+
+.booking-modal__title {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+.booking-modal__selected-car {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  border: 1.5px solid var(--border-color);
+}
+
+.booking-modal__car-thumb {
+  width: 70px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(11, 33, 84, 0.12);
+}
+
+.booking-modal__car-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.booking-modal__car-name {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.booking-modal__car-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.booking-modal__car-price em {
+  font-style: normal;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.booking-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.booking-modal__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.booking-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booking-modal__field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.booking-modal__field input,
+.booking-modal__field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #d6dce8;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: #ffffff;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.booking-modal__field input:focus,
+.booking-modal__field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.15);
+}
+
+.booking-modal__field--full {
+  grid-column: 1 / -1;
+}
+
+.booking-modal__input-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.booking-modal__input-icon-wrapper input {
+  padding-right: 48px;
+}
+
+.booking-modal__input-icon {
+  position: absolute;
+  right: 16px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.booking-modal__checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.booking-modal__checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--terracotta);
+  cursor: pointer;
+}
+
+.booking-modal__terms-link {
+  color: var(--terracotta);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.booking-modal__submit-wrapper,
+.booking-modal__actions-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.booking-modal__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(11, 33, 84, 0.35);
+  transition: all 0.25s ease;
+}
+
+.booking-modal__submit:hover {
+  background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+  transform: translateY(-1px);
+}
+
+.booking-modal__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: ringSpin 0.8s linear infinite;
+}
+
+.booking-modal__prev-btn {
+  background: var(--surface-warm);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.booking-modal__prev-btn:hover {
+  background: #ffefd4;
+}
+
+.booking-modal__success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.booking-modal__success-icon {
+  width: 54px;
+  height: 54px;
+  background: var(--surface-warm);
+  color: var(--terracotta);
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 16px;
+  box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.12);
+}
+
+.booking-modal__success h3 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.booking-modal__success p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* -------------------------------------------------------------------------
+   Animations & Responsive Breakpoints
+   ------------------------------------------------------------------------- */
+
+@keyframes cardRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .car-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .car-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+  .booking-modal__row {
+    grid-template-columns: 1fr;
+  }
+  .car-stage__panel {
+    grid-template-columns: 1fr;
+  }
+  .car-stage__visual {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+}

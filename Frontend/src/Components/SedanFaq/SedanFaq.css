@@ -1,0 +1,527 @@
+/* ==========================================================================
+   JAGANNATH TOUR & HUB — PURI & ODISHA
+   FAQ — Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================================== */
+
+.sedan-faq {
+  --bg-ivory: #fffdf9;
+  --panel-bg: #ffffff;
+  --surface-warm: #fff7eb;
+
+  --text-primary: #0b2154;
+  --text-secondary: #4a586e;
+  --text-muted: #64748b;
+
+  --border-color: rgba(217, 119, 6, 0.24);
+
+  --navy: #0b2154;
+  --navy-deep: #07163a;
+  --gold: #d97706;
+  --saffron: #f59e0b;
+  --terracotta: #b83b14;
+
+  --accent-soft: rgba(217, 119, 6, 0.08);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 76px 24px 86px;
+  background: var(--bg-ivory);
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.sedan-faq *,
+.sedan-faq *::before,
+.sedan-faq *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Background
+   ========================================================================== */
+
+.sedan-faq__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      55% 45% at 50% 0%,
+      rgba(217, 119, 6, 0.07),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 45% at 90% 90%,
+      rgba(11, 33, 84, 0.05),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      #fffdf9 0%,
+      #fffaf0 100%
+    );
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.sedan-faq__header {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.sedan-faq__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 13px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--surface-warm);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--terracotta);
+  font-family: "Outfit", "Sora", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+}
+
+/* ==========================================================================
+   H1
+   ========================================================================== */
+
+.sedan-faq__title {
+  max-width: 760px;
+  margin: 0 auto 13px;
+  color: var(--text-primary);
+  font-family: "Outfit", "Sora", sans-serif;
+  font-size: clamp(1.8rem, 3vw + 0.7rem, 2.7rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.sedan-faq__title span {
+  color: var(--terracotta);
+}
+
+.sedan-faq__subtitle {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Business Information
+   ========================================================================== */
+
+.sedan-faq__business {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  max-width: 700px;
+  margin: 22px auto 0;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--border-color);
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.06);
+}
+
+.sedan-faq__business strong {
+  color: var(--navy);
+  font-family: "Outfit", "Sora", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.sedan-faq__business span {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.sedan-faq__phones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sedan-faq__phones a {
+  color: var(--terracotta);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sedan-faq__phones a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.sedan-faq__phones span {
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   FAQ Grid
+   ========================================================================== */
+
+.faq-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   FAQ Card
+   ========================================================================== */
+
+.faq-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-bg);
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: faqRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--stagger) * 0.04s);
+  box-shadow: 0 4px 14px rgba(11, 33, 84, 0.04);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.08);
+}
+
+.faq-item--open {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #ffffff 0%, #fffcf5 100%);
+  box-shadow:
+    0 12px 30px rgba(11, 33, 84, 0.09),
+    inset 3.5px 0 0 var(--terracotta);
+}
+
+/* ==========================================================================
+   Question
+   ========================================================================== */
+
+.faq-item__heading {
+  margin: 0;
+}
+
+.faq-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 18px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.faq-item__trigger:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+.faq-item__question {
+  color: var(--text-primary);
+  font-family: "Outfit", "Sora", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.faq-item--open .faq-item__question {
+  color: var(--terracotta);
+}
+
+/* ==========================================================================
+   Chevron
+   ========================================================================== */
+
+.faq-item__icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--navy);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.faq-item--open .faq-item__icon {
+  background: linear-gradient(135deg, var(--navy) 0%, #14367d 100%);
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+
+.faq-item__chevron {
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item--open .faq-item__chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Answer Panel
+   ========================================================================== */
+
+.faq-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item--open .faq-item__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-item__panel-inner {
+  overflow: hidden;
+}
+
+.faq-item__answer {
+  margin: 0;
+  padding: 0 18px 17px 18px;
+  color: var(--text-secondary);
+  font-size: 0.89rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Bottom CTA
+   ========================================================================== */
+
+.sedan-faq__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 36px auto 0;
+  text-align: center;
+}
+
+.sedan-faq__bottom p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.sedan-faq__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  background: linear-gradient(135deg, var(--navy) 0%, #14367d 100%);
+  color: #ffffff;
+  font-family: "Outfit", "Sora", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(11, 33, 84, 0.2);
+  transition:
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.sedan-faq__cta:hover {
+  background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+  border-color: var(--saffron);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(184, 59, 20, 0.28);
+}
+
+/* ==========================================================================
+   Animation
+   ========================================================================== */
+
+@keyframes faqRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Tablet
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sedan-faq__header {
+    max-width: 700px;
+  }
+}
+
+/* ==========================================================================
+   Mobile
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .sedan-faq {
+    padding: 56px 16px 64px;
+  }
+
+  .sedan-faq__header {
+    margin-bottom: 32px;
+  }
+
+  .sedan-faq__title {
+    font-size: clamp(1.55rem, 7vw, 2.1rem);
+    line-height: 1.25;
+  }
+
+  .sedan-faq__subtitle {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .sedan-faq__business {
+    padding: 13px 14px;
+  }
+
+  .sedan-faq__business span {
+    font-size: 0.77rem;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .faq-item__trigger {
+    padding: 14px 15px;
+  }
+
+  .faq-item__question {
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .faq-item__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .faq-item__answer {
+    padding: 0 15px 15px 15px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .sedan-faq__bottom {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+  }
+}
+
+/* ==========================================================================
+   Small Mobile
+   ========================================================================== */
+
+@media (max-width: 420px) {
+  .sedan-faq {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .sedan-faq__title {
+    font-size: 1.5rem;
+  }
+
+  .sedan-faq__eyebrow {
+    font-size: 0.7rem;
+    padding: 5px 11px;
+  }
+
+  .sedan-faq__phones a {
+    font-size: 0.82rem;
+  }
+
+  .faq-item {
+    border-radius: 12px;
+  }
+
+  .faq-item__trigger {
+    gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .faq-item,
+  .faq-item__panel,
+  .faq-item__chevron,
+  .faq-item__icon,
+  .sedan-faq__cta {
+    transition: none !important;
+  }
+}

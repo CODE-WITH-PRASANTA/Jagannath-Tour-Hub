@@ -1,0 +1,344 @@
+/* =========================================================
+   ABOUT SECTION - JAGANNATH TOUR & HUB
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.about-section {
+  --brand-navy: #0b2154;
+  --brand-navy-deep: #07163a;
+  --brand-gold: #d97706;
+  --brand-saffron: #f59e0b;
+  --brand-terracotta: #b83b14;
+  --bg-ivory: #fffdf9;
+  --text-body: #4a586e;
+
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 92% 15%,
+      rgba(217, 119, 6, 0.06),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 6% 85%,
+      rgba(11, 33, 84, 0.05),
+      transparent 28%
+    ),
+    var(--bg-ivory);
+  padding: 84px 24px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--brand-navy);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.about-section *,
+.about-section *::before,
+.about-section *::after {
+  box-sizing: border-box;
+}
+
+.about-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* Left Column Styling */
+.about-left {
+  flex: 1;
+  max-width: 550px;
+}
+
+.sub-badge {
+  color: var(--brand-terracotta);
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fff5e4;
+  border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.arrow-dash {
+  font-size: 16px;
+  color: var(--brand-gold);
+}
+
+.sparkle {
+  color: var(--brand-gold);
+  font-size: 16px;
+}
+
+.about-heading {
+  font-size: 40px;
+  line-height: 1.24;
+  font-weight: 800;
+  color: var(--brand-navy);
+  margin: 0 0 28px;
+  letter-spacing: -0.4px;
+}
+
+.about-heading span {
+  color: var(--brand-terracotta);
+}
+
+/* Tabs */
+.tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  position: relative;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5b6c85;
+  cursor: pointer;
+  padding: 6px 2px;
+  transition: color 0.25s ease;
+}
+
+.tab-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-gold), var(--brand-terracotta));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.tab-btn:hover {
+  color: var(--brand-navy);
+}
+
+.tab-btn.active {
+  color: var(--brand-terracotta);
+}
+
+.tab-btn.active::after {
+  transform: scaleX(1);
+}
+
+.tab-icon {
+  font-size: 18px;
+}
+
+.tab-description {
+  font-size: 15.5px;
+  line-height: 1.82;
+  color: var(--text-body);
+  margin: 0 0 36px;
+  min-height: 115px;
+  transition: opacity 0.3s ease;
+}
+
+/* Bottom Action / Contact Us Styling */
+.about-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.cta-btn.primary-btn {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(245, 158, 11, 0.5);
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 22px rgba(11, 33, 84, 0.22);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.cta-btn.primary-btn:hover {
+  background: linear-gradient(135deg, var(--brand-terracotta) 0%, var(--brand-gold) 100%);
+  border-color: var(--brand-saffron);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(184, 59, 20, 0.3);
+}
+
+.cta-btn.primary-btn svg {
+  color: var(--brand-saffron);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cta-btn.primary-btn:hover svg {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Call Button Box */
+.contact-call-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+
+.contact-call-link:hover {
+  transform: translateY(-2px);
+}
+
+.call-icon-box {
+  width: 46px;
+  height: 46px;
+  background-color: #fff6e6;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--brand-terracotta);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.call-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.call-info small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.call-info strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--brand-navy);
+}
+
+/* Right Column Grid */
+.about-right {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  max-width: 580px;
+}
+
+.grid-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.img-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid rgba(217, 119, 6, 0.22);
+  box-shadow: 0 14px 30px -8px rgba(11, 33, 84, 0.14);
+  background: #fff8eb;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.img-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+.tall {
+  height: 300px;
+}
+
+.medium {
+  height: 200px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 992px) {
+  .about-container {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .about-left,
+  .about-right {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .about-heading {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-section {
+    padding: 54px 16px;
+  }
+
+  .about-heading {
+    font-size: 27px;
+  }
+
+  .tabs-container {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .about-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .cta-btn.primary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tall {
+    height: 220px;
+  }
+
+  .medium {
+    height: 160px;
+  }
+}

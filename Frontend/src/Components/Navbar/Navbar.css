@@ -1,0 +1,674 @@
+/* =========================================================
+   NAVBAR CORE STYLES - JAGANNATH TOUR HUB
+   Premium Heritage & Coastal Palette (Matched to Logo)
+   Responsive across All Devices (320px - 4K)
+   ========================================================= */
+
+:root {
+  --nav-height-desktop: 84px;
+  --nav-height-tablet: 76px;
+  --nav-height-mobile: 68px;
+
+  /* Brand Palette Extracted from Jagannath Tour Hub Logo */
+  --brand-navy: #0b2154;           /* Primary "Jagannath" Royal Navy */
+  --brand-navy-deep: #07163a;      /* Darker Navy for gradients/hover */
+  --brand-gold: #d97706;           /* Temple Crown & Sunrise Gold */
+  --brand-saffron: #f59e0b;        /* Warm Sunrise Highlight */
+  --brand-terracotta: #b83b14;     /* "Tour Hub" Terracotta Rust */
+  --brand-vermilion: #c83214;      /* Sacred Vermilion Accent */
+  --brand-ocean: #0284c7;          /* Puri Ocean Wave Blue */
+
+  /* Surfaces & Text */
+  --nav-bg: rgba(255, 253, 249, 0.96);
+  --primary-light: #fff7eb;        /* Soft Warm Saffron Tint */
+  --text-dark: #0b2154;
+  --text-muted: #4a5568;
+  --border-color: rgba(217, 119, 6, 0.16);
+
+  /* Premium Layered Shadows */
+  --shadow-nav: 0 6px 24px rgba(11, 33, 84, 0.07);
+  --shadow-dropdown: 0 18px 42px rgba(11, 33, 84, 0.14);
+  --font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  --transition-speed: 0.25s;
+}
+
+/* Base Header */
+.navbar {
+  width: 100%;
+  height: var(--nav-height-desktop);
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-nav);
+  font-family: var(--font-family);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle Royal Heritage Top Accent Bar */
+.navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--brand-navy) 0%,
+    var(--brand-gold) 50%,
+    var(--brand-terracotta) 100%
+  );
+  z-index: 10002;
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+.navbar-logo-link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: auto;
+  height: 58px;
+  max-width: 195px;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  transition: transform var(--transition-speed) ease;
+}
+
+.navbar-logo-link:hover .navbar-logo {
+  transform: scale(1.03);
+}
+
+/* =========================================================
+   DESKTOP NAVIGATION (Links & Dropdown)
+   ========================================================= */
+.navbar-nav {
+  height: 100%;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link,
+.dropdown-btn {
+  position: relative;
+  height: 100%;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 15.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-speed) ease;
+  user-select: none;
+}
+
+/* Animated Gold-to-Terracotta Underline for Desktop */
+.nav-link::after,
+.dropdown-btn::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 20px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-gold), var(--brand-terracotta));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-speed) ease;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.dropdown-btn:hover {
+  color: var(--brand-terracotta);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   DESKTOP DROPDOWN
+   ========================================================= */
+.nav-dropdown {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.dropdown-btn {
+  gap: 6px;
+  outline: none;
+}
+
+.dropdown-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--brand-gold);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--transition-speed) ease, stroke var(--transition-speed) ease;
+}
+
+.dropdown-open .dropdown-btn svg,
+.dropdown-btn:hover svg {
+  stroke: var(--brand-terracotta);
+}
+
+.dropdown-open .dropdown-btn svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-open .dropdown-btn {
+  color: var(--brand-terracotta);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 50%;
+  width: 255px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(217, 119, 6, 0.22);
+  border-top: 3px solid var(--brand-gold);
+  border-radius: 16px;
+  box-shadow: var(--shadow-dropdown);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: all var(--transition-speed) ease;
+}
+
+/* Dropdown Arrow Tip */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-left: 2px solid var(--brand-gold);
+  border-top: 2px solid var(--brand-gold);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.dropdown-menu a {
+  min-height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  color: var(--brand-navy);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: all var(--transition-speed) ease;
+}
+
+.dropdown-menu a::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--brand-gold);
+  transition: transform var(--transition-speed) ease, background var(--transition-speed) ease;
+  flex-shrink: 0;
+}
+
+.dropdown-menu a:hover {
+  padding-left: 18px;
+  color: var(--brand-terracotta);
+  background: var(--primary-light);
+}
+
+.dropdown-menu a:hover::before {
+  background: var(--brand-terracotta);
+  transform: scale(1.4);
+}
+
+/* Show Dropdown on Desktop Hover / Click */
+@media (min-width: 993px) {
+  .nav-dropdown:hover .dropdown-menu,
+  .dropdown-open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* =========================================================
+   DESKTOP CONTACT CTA BUTTON (Royal Navy + Gold Trim)
+   ========================================================= */
+.contact-btn {
+  height: 48px;
+  margin-left: 20px;
+  padding: 0 6px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  border-radius: 50px;
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  background: linear-gradient(135deg, var(--brand-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 22px rgba(11, 33, 84, 0.24);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-saffron);
+  background: linear-gradient(135deg, var(--brand-terracotta) 0%, var(--brand-gold) 100%);
+  box-shadow: 0 12px 26px rgba(184, 59, 20, 0.32);
+}
+
+.contact-arrow {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  color: var(--brand-terracotta);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.contact-btn:hover .contact-arrow {
+  transform: translateX(3px);
+  background: #ffffff;
+  color: var(--brand-navy);
+}
+
+/* Hidden elements on desktop */
+.mobile-contact,
+.menu-btn {
+  display: none;
+}
+
+/* =========================================================
+   LARGE TABLET / LAPTOP VIEW (993px - 1200px)
+   ========================================================= */
+@media (max-width: 1200px) and (min-width: 993px) {
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .nav-link,
+  .dropdown-btn {
+    padding: 0 9px;
+    font-size: 14.5px;
+  }
+
+  .contact-btn {
+    margin-left: 12px;
+    padding: 0 5px 0 16px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .contact-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   MOBILE & TABLET VIEW (Up to 992px)
+   ========================================================= */
+@media (max-width: 992px) {
+  .navbar {
+    height: var(--nav-height-tablet);
+  }
+
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .navbar-logo {
+    height: 48px;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  /* Hamburger Toggle Button */
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid rgba(217, 119, 6, 0.35);
+    border-radius: 12px;
+    background: var(--primary-light);
+    cursor: pointer;
+    outline: none;
+    z-index: 10001;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .menu-btn:hover {
+    background: #ffefd6;
+    border-color: var(--brand-gold);
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 20px;
+    background: var(--brand-navy);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .menu-btn span:nth-child(2) {
+    width: 16px;
+    align-self: flex-end;
+    margin-right: 11px;
+    background: var(--brand-terracotta);
+  }
+
+  /* Hamburger Morphing into 'X' */
+  .menu-active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+    background: var(--brand-terracotta);
+  }
+
+  .menu-active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  .menu-active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+    background: var(--brand-terracotta);
+  }
+
+  /* Mobile Slide-Down Drawer */
+  .navbar-nav {
+    position: fixed;
+    top: var(--nav-height-tablet);
+    left: 0;
+    width: 100%;
+    height: calc(100dvh - var(--nav-height-tablet));
+    padding: 20px 20px 32px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #fffdf9;
+    box-shadow: 0 20px 30px rgba(11, 33, 84, 0.12);
+
+    /* Closed state with smooth slide & fade */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  .nav-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Mobile Nav Links */
+  .nav-link {
+    width: 100%;
+    min-height: 48px;
+    height: auto;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--brand-navy);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-link::after,
+  .dropdown-btn::after {
+    display: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--primary-light);
+    color: var(--brand-terracotta);
+  }
+
+  /* Mobile Dropdown (Accordion Style) */
+  .nav-dropdown {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dropdown-btn {
+    width: 100%;
+    min-height: 48px;
+    height: auto;
+    padding: 12px 18px;
+    justify-content: space-between;
+    border-radius: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  .dropdown-btn:hover {
+    background: var(--primary-light);
+  }
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    padding: 0 0 0 12px;
+    margin: 4px 0 6px 0;
+    border: none;
+    border-left: 2.5px solid var(--brand-gold);
+    box-shadow: none;
+    background: #fff9f0;
+    border-radius: 0 12px 12px 0;
+    transform: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-sizing: border-box;
+    transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
+  }
+
+  .dropdown-menu::before {
+    display: none;
+  }
+
+  /* Expanded Accordion */
+  .dropdown-open .dropdown-menu {
+    max-height: 450px;
+    padding: 8px 12px 8px 16px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .dropdown-menu a {
+    min-height: 44px;
+    font-size: 15px;
+    padding: 8px 12px;
+    margin-bottom: 2px;
+  }
+
+  .dropdown-menu a:hover {
+    background: #ffffff;
+  }
+
+  /* Mobile Contact CTA Inside Drawer */
+  .mobile-contact {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 14px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    border-radius: 12px;
+    border: 1.5px solid rgba(245, 158, 11, 0.5);
+    background: linear-gradient(135deg, var(--brand-navy) 0%, #14367d 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(11, 33, 84, 0.22);
+    flex-shrink: 0;
+    transition: background 0.3s ease;
+  }
+
+  .mobile-contact:hover {
+    background: linear-gradient(135deg, var(--brand-terracotta) 0%, var(--brand-gold) 100%);
+  }
+
+  .mobile-contact span {
+    font-size: 20px;
+    color: var(--brand-saffron);
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  .mobile-contact:hover span {
+    transform: translateX(4px);
+    color: #ffffff;
+  }
+}
+
+/* =========================================================
+   SMALL SMARTPHONES (Below 480px)
+   ========================================================= */
+@media (max-width: 480px) {
+  .navbar {
+    height: var(--nav-height-mobile);
+  }
+
+  .navbar-container {
+    padding: 0 16px;
+  }
+
+  .navbar-logo {
+    height: 42px;
+    max-width: 155px;
+  }
+
+  .navbar-nav {
+    top: var(--nav-height-mobile);
+    height: calc(100dvh - var(--nav-height-mobile));
+    padding: 16px 14px 28px 14px;
+  }
+
+  .nav-link,
+  .dropdown-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .dropdown-menu a {
+    min-height: 42px;
+    font-size: 14px;
+  }
+
+  .menu-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-btn span {
+    width: 20px;
+  }
+
+  .mobile-contact {
+    min-height: 48px;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+}
+
+/* =========================================================
+   EXTRA SMALL SCREENS (Below 360px - e.g., Galaxy Fold)
+   ========================================================= */
+@media (max-width: 360px) {
+  .navbar-container {
+    padding: 0 12px;
+  }
+
+  .navbar-logo {
+    height: 38px;
+    max-width: 135px;
+  }
+
+  .nav-link,
+  .dropdown-btn {
+    font-size: 14px;
+  }
+}

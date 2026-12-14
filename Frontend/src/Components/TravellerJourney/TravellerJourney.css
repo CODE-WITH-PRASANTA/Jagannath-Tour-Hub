@@ -1,0 +1,1235 @@
+/* =========================================================
+   JAGANNATH TOUR & HUB — PURI & ODISHA
+   TRAVELLER JOURNEY — Matched to Logo Palette
+   (Royal Navy, Temple Gold & Terracotta on Warm Ivory)
+========================================================= */
+
+.TravellerJourney {
+  --tj-navy: #0b2154;
+  --tj-navy-deep: #07163a;
+  --tj-gold: #d97706;
+  --tj-saffron: #f59e0b;
+  --tj-terracotta: #b83b14;
+  --tj-ivory: #fffdf9;
+  --tj-warm: #fff7eb;
+  --tj-black: #0b2154;
+  --tj-dark: #0b2154;
+  --tj-text: #4a586e;
+  --tj-muted: #4a586e;
+  --tj-border: rgba(217, 119, 6, 0.24);
+  --tj-border-light: rgba(217, 119, 6, 0.16);
+  --tj-white: #ffffff;
+  --tj-background: #fffdf9;
+  --tj-blue: #0b2154;
+  --tj-blue-dark: #b83b14;
+  --tj-blue-soft: rgba(217, 119, 6, 0.16);
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 65px 0 80px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(217, 119, 6, 0.08),
+      transparent 38%
+    ),
+    var(--tj-background);
+  color: var(--tj-navy);
+  font-family:
+    "Plus Jakarta Sans",
+    "Poppins",
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+.TravellerJourney,
+.TravellerJourney *,
+.TravellerJourney *::before,
+.TravellerJourney *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.TravellerJourney__container {
+  width: min(100% - 40px, 1200px);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.TravellerJourney__header {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 35px;
+  text-align: center;
+  animation: tjFadeUp 0.7s ease both;
+}
+
+.TravellerJourney__eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--tj-warm);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--tj-terracotta);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.TravellerJourney__heading {
+  max-width: 1050px;
+  margin: 0 auto 16px;
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  text-transform: none;
+}
+
+.TravellerJourney__heading span {
+  color: var(--tj-terracotta);
+}
+
+.TravellerJourney__description {
+  max-width: 1000px;
+  margin: 0 auto 10px;
+  color: var(--tj-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.TravellerJourney__description--secondary {
+  margin-bottom: 0;
+}
+
+.TravellerJourney__description strong {
+  color: var(--tj-navy);
+  font-weight: 700;
+}
+
+.TravellerJourney__titleLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.TravellerJourney__titleLine span {
+  width: 56px;
+  height: 2px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, transparent, var(--tj-gold));
+}
+
+.TravellerJourney__titleLine span:last-child {
+  background: linear-gradient(90deg, var(--tj-gold), transparent);
+}
+
+.TravellerJourney__titleLine i {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 50%;
+  background: var(--tj-terracotta);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.16);
+}
+
+/* =========================================================
+   CONTACT STRIP
+========================================================= */
+
+.TravellerJourney__contactStrip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 42px;
+  padding: 18px 22px;
+  border: 1.5px solid var(--tj-border);
+  border-top: 3px solid var(--tj-gold);
+  border-radius: 14px;
+  background: var(--tj-white);
+  box-shadow: 0 8px 24px rgba(11, 33, 84, 0.05);
+}
+
+.TravellerJourney__contactInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.TravellerJourney__contactLabel {
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.TravellerJourney__contactAddress {
+  color: var(--tj-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.TravellerJourney__contactPhones {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.TravellerJourney__contactPhones a {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-radius: 8px;
+  color: var(--tj-terracotta);
+  background: var(--tj-warm);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.TravellerJourney__contactPhones a svg {
+  color: var(--tj-gold);
+  font-size: 11px;
+}
+
+.TravellerJourney__contactPhones a:hover {
+  border-color: var(--tj-navy);
+  background: var(--tj-navy);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.TravellerJourney__contactPhones a:hover svg {
+  color: var(--tj-saffron);
+}
+
+/* =========================================================
+   SECTION INTRO
+========================================================= */
+
+.TravellerJourney__sectionIntro {
+  max-width: 750px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.TravellerJourney__sectionLabel {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--tj-terracotta);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.TravellerJourney__sectionIntro h2 {
+  margin: 0 0 8px;
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.TravellerJourney__sectionIntro p {
+  margin: 0;
+  color: var(--tj-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   VEHICLE GRID
+========================================================= */
+
+.TravellerJourney__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* =========================================================
+   VEHICLE CARD
+========================================================= */
+
+.TravellerJourney__card {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid var(--tj-border);
+  border-radius: 16px;
+  background: var(--tj-white);
+  box-shadow: 0 8px 24px rgba(11, 33, 84, 0.06);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: tjFadeUp 0.6s ease both;
+}
+
+.TravellerJourney__card:hover {
+  border-color: var(--tj-gold);
+  box-shadow: 0 18px 36px rgba(11, 33, 84, 0.12);
+  transform: translateY(-5px);
+}
+
+/* =========================================================
+   VEHICLE IMAGE
+========================================================= */
+
+.TravellerJourney__imageWrapper {
+  width: 100%;
+  height: 210px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--tj-warm);
+}
+
+.TravellerJourney__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.TravellerJourney__card:hover .TravellerJourney__image {
+  transform: scale(1.055);
+}
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.TravellerJourney__content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 19px 20px 20px;
+}
+
+.TravellerJourney__vehicleName {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 12px;
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   VEHICLE DETAILS
+========================================================= */
+
+.TravellerJourney__details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.TravellerJourney__detailRow {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--tj-border-light);
+  color: var(--tj-muted);
+  font-size: 13px;
+}
+
+.TravellerJourney__detailRow:last-child {
+  border-bottom: none;
+}
+
+.TravellerJourney__detailRow > span:first-child {
+  flex-shrink: 0;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.TravellerJourney__detailValue {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--tj-navy);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* =========================================================
+   PRICE + BOOK
+========================================================= */
+
+.TravellerJourney__bottom {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.TravellerJourney__price {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.TravellerJourney__priceAmount {
+  color: var(--tj-terracotta);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.TravellerJourney__priceHours {
+  margin-left: 4px;
+  color: var(--tj-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.TravellerJourney__bookButton {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--tj-navy) 0%, #14367d 100%);
+  color: var(--tj-white);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.TravellerJourney__bookButton:hover {
+  background: linear-gradient(135deg, var(--tj-terracotta) 0%, var(--tj-gold) 100%);
+  box-shadow: 0 7px 17px rgba(184, 59, 20, 0.28);
+  transform: translateY(-2px);
+}
+
+.TravellerJourney__bookButton svg {
+  font-size: 11px;
+  color: var(--tj-saffron);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.TravellerJourney__bookButton:hover svg {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.TravellerJourney__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 40px;
+}
+
+.TravellerJourney__pagination > button,
+.TravellerJourney__pageNumbers button {
+  min-width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1.5px solid var(--tj-border);
+  border-radius: 8px;
+  background: var(--tj-white);
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.TravellerJourney__pagination > button svg {
+  font-size: 10px;
+}
+
+.TravellerJourney__pagination button:hover:not(:disabled) {
+  border-color: var(--tj-terracotta);
+  background: linear-gradient(135deg, var(--tj-terracotta) 0%, var(--tj-gold) 100%);
+  color: var(--tj-white);
+}
+
+.TravellerJourney__pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.TravellerJourney__pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.TravellerJourney__pageNumbers button {
+  width: 40px;
+  padding: 0;
+}
+
+.TravellerJourney__pageNumbers button.active {
+  border-color: var(--tj-saffron);
+  background: linear-gradient(135deg, var(--tj-navy) 0%, #14367d 100%);
+  color: var(--tj-white);
+}
+
+/* =========================================================
+   CONTENT SECTION
+========================================================= */
+
+.TravellerJourney__seoContent {
+  max-width: 1050px;
+  margin: 60px auto 0;
+  padding: 34px 38px;
+  border: 1.5px solid var(--tj-border);
+  border-top: 3px solid var(--tj-gold);
+  border-radius: 16px;
+  background: var(--tj-white);
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.05);
+}
+
+.TravellerJourney__seoContent h2 {
+  margin: 0 0 13px;
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.TravellerJourney__seoContent p {
+  margin: 0 0 13px;
+  color: var(--tj-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.TravellerJourney__seoContent p:last-child {
+  margin-bottom: 0;
+}
+
+.TravellerJourney__seoContent strong {
+  color: var(--tj-navy);
+  font-weight: 700;
+}
+
+/* =========================================================
+   FLOATING SUPPORT
+========================================================= */
+
+.TravellerJourney__support {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  border: 1.5px solid var(--tj-saffron);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tj-navy) 0%, #14367d 100%);
+  color: var(--tj-saffron);
+  text-decoration: none;
+  font-size: 20px;
+  box-shadow: 0 8px 22px rgba(11, 33, 84, 0.28);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.TravellerJourney__support:hover {
+  background: linear-gradient(135deg, var(--tj-terracotta) 0%, var(--tj-gold) 100%);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   MODAL OVERLAY
+========================================================= */
+
+.TravellerJourney__modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(7, 22, 58, 0.68);
+  backdrop-filter: blur(5px);
+  animation: tjFadeIn 0.22s ease both;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.TravellerJourney__modal {
+  width: 100%;
+  max-width: 570px;
+  max-height: calc(100vh - 40px);
+  position: relative;
+  overflow-y: auto;
+  padding: 31px;
+  border: 1.5px solid var(--tj-border);
+  border-radius: 16px;
+  background: var(--tj-ivory);
+  box-shadow: 0 25px 60px rgba(7, 22, 58, 0.32);
+  animation: tjScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.TravellerJourney__modalClose {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--tj-border);
+  border-radius: 50%;
+  background: var(--tj-warm);
+  color: var(--tj-navy);
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.TravellerJourney__modalClose:hover {
+  background: var(--tj-terracotta);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.TravellerJourney__modalInner {
+  width: 100%;
+}
+
+.TravellerJourney__modalTitle {
+  margin: 0 0 21px;
+  padding-right: 25px;
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   SELECTED VEHICLE
+========================================================= */
+
+.TravellerJourney__selectedVehicle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+  padding: 9px 12px;
+  border: 1px solid var(--tj-border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.TravellerJourney__selectedImage {
+  width: 70px;
+  height: 45px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--tj-border);
+  border-radius: 6px;
+  background: var(--tj-warm);
+}
+
+.TravellerJourney__selectedImage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.TravellerJourney__selectedName {
+  color: var(--tj-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.TravellerJourney__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.TravellerJourney__formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.TravellerJourney__field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.TravellerJourney__field label {
+  color: var(--tj-navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.TravellerJourney__field input,
+.TravellerJourney__inputWrapperWithIcon input,
+.TravellerJourney__textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1.5px solid #d6dce8;
+  border-radius: 8px;
+  outline: none;
+  background: var(--tj-white);
+  color: var(--tj-navy);
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.TravellerJourney__field input::placeholder,
+.TravellerJourney__textarea::placeholder {
+  color: #8c96a6;
+}
+
+.TravellerJourney__field input:focus,
+.TravellerJourney__inputWrapperWithIcon input:focus,
+.TravellerJourney__textarea:focus {
+  border-color: var(--tj-gold);
+  box-shadow: 0 0 0 3px var(--tj-blue-soft);
+}
+
+.TravellerJourney__inputWrapperWithIcon {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.TravellerJourney__inputWrapperWithIcon input {
+  padding-right: 42px;
+}
+
+.TravellerJourney__inputIcon {
+  position: absolute;
+  right: 14px;
+  color: var(--tj-gold);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.TravellerJourney__textarea {
+  height: auto;
+  min-height: 90px;
+  padding: 12px 13px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.TravellerJourney__field input[type="datetime-local"] {
+  color: var(--tj-navy);
+  cursor: pointer;
+}
+
+/* =========================================================
+   TERMS
+========================================================= */
+
+.TravellerJourney__termsWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 2px 0;
+  color: var(--tj-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.TravellerJourney__termsWrapper input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  accent-color: var(--tj-terracotta);
+  cursor: pointer;
+}
+
+.TravellerJourney__termsWrapper label {
+  cursor: pointer;
+}
+
+.TravellerJourney__termsLink {
+  color: var(--tj-terracotta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.TravellerJourney__termsLink:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   MODAL BUTTONS
+========================================================= */
+
+.TravellerJourney__nextWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.TravellerJourney__nextButton,
+.TravellerJourney__prevButton,
+.TravellerJourney__submitButton {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 25px;
+  border-radius: 8px;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.TravellerJourney__nextButton,
+.TravellerJourney__submitButton {
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: linear-gradient(135deg, var(--tj-navy) 0%, #14367d 100%);
+  color: var(--tj-white);
+}
+
+.TravellerJourney__nextButton:hover,
+.TravellerJourney__submitButton:hover {
+  background: linear-gradient(135deg, var(--tj-terracotta) 0%, var(--tj-gold) 100%);
+  box-shadow: 0 6px 15px rgba(184, 59, 20, 0.28);
+  transform: translateY(-1px);
+}
+
+.TravellerJourney__actionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.TravellerJourney__prevButton {
+  border: 1px solid var(--tj-border);
+  background: var(--tj-warm);
+  color: var(--tj-navy);
+}
+
+.TravellerJourney__prevButton:hover {
+  background: #ffefd4;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes tjFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tjFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tjScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+  .TravellerJourney__container {
+    width: min(100% - 30px, 900px);
+  }
+
+  .TravellerJourney__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .TravellerJourney__card {
+    max-width: 430px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .TravellerJourney {
+    padding: 45px 0 60px;
+  }
+
+  .TravellerJourney__container {
+    width: min(100% - 24px, 100%);
+  }
+
+  .TravellerJourney__header {
+    margin-bottom: 27px;
+  }
+
+  .TravellerJourney__eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  .TravellerJourney__heading {
+    font-size: clamp(28px, 8vw, 38px);
+    letter-spacing: -0.6px;
+  }
+
+  .TravellerJourney__description {
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .TravellerJourney__titleLine {
+    margin-top: 18px;
+  }
+
+  .TravellerJourney__titleLine span {
+    width: 40px;
+  }
+
+  .TravellerJourney__contactStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 35px;
+    padding: 16px;
+  }
+
+  .TravellerJourney__contactAddress {
+    font-size: 11.5px;
+  }
+
+  .TravellerJourney__contactPhones {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .TravellerJourney__contactPhones a {
+    width: 100%;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .TravellerJourney__sectionIntro {
+    margin-bottom: 22px;
+  }
+
+  .TravellerJourney__sectionIntro h2 {
+    font-size: 23px;
+  }
+
+  .TravellerJourney__sectionIntro p {
+    font-size: 13px;
+  }
+
+  .TravellerJourney__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .TravellerJourney__card {
+    max-width: 100%;
+  }
+
+  .TravellerJourney__imageWrapper {
+    height: 220px;
+  }
+
+  .TravellerJourney__pagination {
+    margin-top: 30px;
+  }
+
+  .TravellerJourney__pagination > button {
+    min-width: 40px;
+    padding: 0 10px;
+  }
+
+  .TravellerJourney__seoContent {
+    margin-top: 45px;
+    padding: 27px 20px;
+    border-radius: 13px;
+  }
+
+  .TravellerJourney__seoContent h2 {
+    font-size: 23px;
+  }
+
+  .TravellerJourney__seoContent p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .TravellerJourney__support {
+    right: 17px;
+    bottom: 17px;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .TravellerJourney__modalOverlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .TravellerJourney__modal {
+    max-height: calc(100vh - 24px);
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .TravellerJourney__modalTitle {
+    font-size: 19px;
+  }
+
+  .TravellerJourney__formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .TravellerJourney__actionsRow {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .TravellerJourney__prevButton,
+  .TravellerJourney__submitButton {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .TravellerJourney {
+    padding-top: 38px;
+  }
+
+  .TravellerJourney__container {
+    width: calc(100% - 20px);
+  }
+
+  .TravellerJourney__heading {
+    font-size: 28px;
+  }
+
+  .TravellerJourney__description {
+    font-size: 13px;
+  }
+
+  .TravellerJourney__contactPhones {
+    grid-template-columns: 1fr;
+  }
+
+  .TravellerJourney__contactPhones a {
+    min-height: 40px;
+  }
+
+  .TravellerJourney__imageWrapper {
+    height: 200px;
+  }
+
+  .TravellerJourney__content {
+    padding: 17px;
+  }
+
+  .TravellerJourney__vehicleName {
+    font-size: 18px;
+  }
+
+  .TravellerJourney__bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .TravellerJourney__price {
+    justify-content: center;
+  }
+
+  .TravellerJourney__bookButton {
+    width: 100%;
+  }
+
+  .TravellerJourney__pagination {
+    gap: 5px;
+  }
+
+  .TravellerJourney__pagination > button {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+
+  .TravellerJourney__pageNumbers {
+    gap: 4px;
+  }
+
+  .TravellerJourney__pageNumbers button {
+    min-width: 35px;
+    width: 35px;
+  }
+
+  .TravellerJourney__modal {
+    padding: 23px 15px;
+  }
+
+  .TravellerJourney__selectedVehicle {
+    padding: 8px;
+  }
+
+  .TravellerJourney__selectedName {
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .TravellerJourney *,
+  .TravellerJourney *::before,
+  .TravellerJourney *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

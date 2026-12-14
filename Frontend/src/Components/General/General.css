@@ -1,0 +1,397 @@
+/* =========================================================
+   GENERAL FAQ & TRAVEL TIPS — JAGANNATH TOUR & HUB (PURI)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.general-faq {
+  --gf-navy: #0b2154;
+  --gf-navy-deep: #07163a;
+  --gf-gold: #d97706;
+  --gf-saffron: #f59e0b;
+  --gf-terracotta: #b83b14;
+  --gf-ivory: #fffdf9;
+  --gf-warm: #fff7eb;
+  --gf-ink: #0b2154;
+  --gf-muted: #4a586e;
+
+  width: 100%;
+  background:
+    radial-gradient(900px 460px at 100% 0%, rgba(217, 119, 6, 0.06), transparent 60%),
+    radial-gradient(700px 400px at 0% 100%, rgba(11, 33, 84, 0.05), transparent 60%),
+    var(--gf-ivory);
+  padding: 85px 24px 95px 24px;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: var(--gf-ink);
+}
+
+.general-faq *,
+.general-faq *::before,
+.general-faq *::after {
+  box-sizing: inherit;
+}
+
+.general-faq__container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ================= 2-COLUMN LAYOUT ================= */
+.general-faq__layout-grid {
+  display: grid;
+  grid-template-columns: 375px 1fr;
+  gap: 54px;
+  align-items: flex-start;
+}
+
+/* ================= STICKY LEFT SIDEBAR ================= */
+.general-faq__sidebar {
+  position: sticky;
+  top: 40px;
+}
+
+/* ================= LEFT PROMO CARD ================= */
+.general-faq__promo-card {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  overflow: hidden;
+  background-color: var(--gf-navy-deep);
+  box-shadow:
+    0 24px 48px rgba(11, 33, 84, 0.16),
+    0 4px 12px rgba(11, 33, 84, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.general-faq__promo-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gf-saffron);
+  box-shadow:
+    0 30px 58px rgba(11, 33, 84, 0.22),
+    0 6px 16px rgba(217, 119, 6, 0.14);
+}
+
+.general-faq__promo-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.general-faq__promo-card:hover .general-faq__promo-bg {
+  transform: scale(1.06);
+}
+
+.general-faq__promo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(7, 22, 58, 0.2) 0%, transparent 40%, rgba(7, 22, 58, 0.22) 100%);
+  pointer-events: none;
+}
+
+/* Saffron-to-Gold top banner with wavy cutout */
+.general-faq__promo-badge-box {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(135deg, var(--gf-gold) 0%, var(--gf-saffron) 100%);
+  padding: 26px 24px 38px 24px;
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 85% 95%, 70% 90%, 50% 98%, 30% 92%, 15% 97%, 0 90%);
+}
+
+.general-faq__promo-cursive {
+  font-family: 'Caveat', 'Brush Script MT', cursive, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gf-terracotta);
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 0.4px;
+}
+
+.general-faq__promo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.general-faq__promo-offer {
+  display: flex;
+  flex-direction: column;
+}
+
+.general-faq__promo-discount {
+  font-size: 30px;
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.1;
+  color: var(--gf-navy-deep);
+  letter-spacing: -0.8px;
+}
+
+.general-faq__promo-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin: 5px 0 0 0;
+  color: var(--gf-navy);
+  letter-spacing: 0.2px;
+}
+
+.general-faq__promo-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--gf-navy) 0%, #14367d 100%);
+  color: #ffffff;
+  border: 1.5px solid #fffdf9;
+  outline: none;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 10px 22px rgba(7, 22, 58, 0.28);
+  white-space: nowrap;
+}
+
+.general-faq__promo-btn-arrow {
+  font-size: 11px;
+  color: var(--gf-saffron);
+  transform: translateX(-4px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
+}
+
+.general-faq__promo-btn:hover {
+  background: linear-gradient(135deg, var(--gf-terracotta) 0%, #962b0b 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(184, 59, 20, 0.36);
+}
+
+.general-faq__promo-btn:hover .general-faq__promo-btn-arrow {
+  color: #ffffff;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ================= RIGHT CONTENT AREA ================= */
+.general-faq__content {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.general-faq__block {
+  width: 100%;
+}
+
+/* ================= HEADINGS ================= */
+.general-faq__title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--gf-navy);
+  margin: 0 0 24px 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  letter-spacing: -0.7px;
+}
+
+.general-faq__title span:not(.general-faq__star-badge) {
+  color: var(--gf-terracotta);
+}
+
+.general-faq__star-badge {
+  color: var(--gf-gold);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ================= ACCORDION COMPONENT ================= */
+.general-faq__accordion-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid rgba(217, 119, 6, 0.22);
+}
+
+.general-faq__item {
+  border-bottom: 1.5px solid rgba(217, 119, 6, 0.22);
+  transition: background-color 0.3s ease;
+}
+
+.general-faq__item--open {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.06), transparent 65%);
+}
+
+.general-faq__question-bar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 20px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.25s ease;
+}
+
+.general-faq__question-text {
+  font-size: 16.5px;
+  font-weight: 750;
+  color: var(--gf-navy);
+  line-height: 1.4;
+  padding-right: 18px;
+  transition: color 0.25s ease;
+}
+
+.general-faq__number {
+  font-weight: 800;
+  margin-right: 5px;
+  color: var(--gf-terracotta);
+}
+
+.general-faq__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--gf-navy);
+  background: var(--gf-warm);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.general-faq__item--open .general-faq__icon {
+  background: linear-gradient(135deg, var(--gf-navy) 0%, #14367d 100%);
+  border-color: var(--gf-saffron);
+  color: var(--gf-saffron);
+  transform: rotate(180deg);
+}
+
+.general-faq__question-bar:hover .general-faq__question-text {
+  color: var(--gf-terracotta);
+}
+
+.general-faq__question-bar:hover .general-faq__icon {
+  border-color: var(--gf-terracotta);
+  transform: scale(1.08);
+}
+
+.general-faq__item--open .general-faq__question-bar:hover .general-faq__icon {
+  transform: rotate(180deg) scale(1.08);
+}
+
+/* accordion open answer */
+.general-faq__answer-box {
+  padding: 2px 6px 24px 6px;
+  animation: faqFadeIn 0.3s ease-in-out;
+}
+
+.general-faq__answer-text {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--gf-muted);
+  margin: 0;
+  max-width: 880px;
+  padding-left: 22px;
+  border-left: 2.5px solid var(--gf-gold);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes faqFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 1024px) {
+  .general-faq__layout-grid {
+    grid-template-columns: 325px 1fr;
+    gap: 40px;
+  }
+  .general-faq__promo-discount {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 860px) {
+  .general-faq__layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .general-faq__sidebar {
+    position: static;
+  }
+
+  .general-faq__promo-card {
+    height: 390px;
+    max-width: 480px;
+    margin: 0 auto 24px auto;
+  }
+
+  .general-faq__title {
+    font-size: 30px;
+  }
+
+  .general-faq__question-text {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .general-faq {
+    padding: 55px 16px 65px 16px;
+  }
+
+  .general-faq__promo-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .general-faq__promo-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .general-faq__title {
+    font-size: 26px;
+  }
+
+  .general-faq__question-text {
+    font-size: 14.5px;
+  }
+
+  .general-faq__answer-text {
+    padding-left: 16px;
+  }
+}

@@ -1,0 +1,374 @@
+/* =========================================================
+   TEMPO FAQ — JAGANNATH TOUR & HUB (PURI & ODISHA)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.tempofaq-page {
+  --tf-navy: #0b2154;
+  --tf-navy-deep: #07163a;
+  --tf-gold: #d97706;
+  --tf-saffron: #f59e0b;
+  --tf-terracotta: #b83b14;
+  --tf-ivory: #fffdf9;
+  --tf-warm: #fff7eb;
+  --tf-white: #ffffff;
+  --tf-gray-border: rgba(217, 119, 6, 0.24);
+  --tf-text-muted: #4a586e;
+
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(217, 119, 6, 0.08),
+      transparent 38%
+    ),
+    var(--tf-ivory);
+  color: var(--tf-navy);
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  box-sizing: border-box;
+}
+
+.tempofaq-page *,
+.tempofaq-page *::before,
+.tempofaq-page *::after {
+  box-sizing: border-box;
+}
+
+.tempofaq-container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.tempofaq-header {
+  padding: 46px 16px 22px;
+  text-align: center;
+}
+
+.tempofaq-subtitle {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--tf-warm);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--tf-terracotta);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.tempofaq-title {
+  margin: 0 0 8px;
+  color: var(--tf-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.tempofaq-title span {
+  color: var(--tf-terracotta);
+}
+
+.tempofaq-description {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--tf-text-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* INTRO */
+.tempofaq-intro-section {
+  padding: 15px 16px 25px;
+}
+
+.tempofaq-intro-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.85fr);
+  gap: 18px;
+  padding: 24px;
+  background: var(--tf-white);
+  border: 1.5px solid var(--tf-gray-border);
+  border-top: 3px solid var(--tf-gold);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(11, 33, 84, 0.06);
+}
+
+.tempofaq-intro-content h2,
+.tempofaq-section-heading h2,
+.tempofaq-cta-content h2 {
+  margin: 0 0 8px;
+  color: var(--tf-navy);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.tempofaq-section-label {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--tf-terracotta);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.tempofaq-intro-content p {
+  margin: 0;
+  color: var(--tf-text-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.tempofaq-intro-content strong {
+  color: var(--tf-navy);
+}
+
+/* BUSINESS BOX */
+.tempofaq-business-box {
+  padding: 18px;
+  background: linear-gradient(135deg, var(--tf-navy-deep) 0%, var(--tf-navy) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 12px;
+  color: var(--tf-white);
+}
+
+.tempofaq-business-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--tf-saffron);
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.tempofaq-business-box address {
+  margin: 0;
+  font-style: normal;
+}
+
+.tempofaq-business-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: rgba(255, 253, 249, 0.88);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tempofaq-business-row:last-child {
+  margin-bottom: 0;
+}
+
+.tempofaq-business-icon {
+  flex-shrink: 0;
+}
+
+.tempofaq-phone-links {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tempofaq-phone-links a {
+  color: var(--tf-saffron);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tempofaq-phone-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* FAQ SECTION */
+.tempofaq-content-section {
+  padding: 20px 16px 40px;
+}
+
+.tempofaq-section-heading {
+  max-width: 500px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.tempofaq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tempofaq-card {
+  background: var(--tf-white);
+  border: 1.5px solid var(--tf-gray-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tempofaq-card:hover {
+  border-color: var(--tf-gold);
+  box-shadow: 0 6px 18px rgba(11, 33, 84, 0.06);
+}
+
+.tempofaq-card-active {
+  border-color: var(--tf-gold);
+  background: linear-gradient(180deg, #ffffff, #fffcf5);
+  box-shadow: inset 3px 0 0 var(--tf-terracotta);
+}
+
+.tempofaq-card-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border: none;
+  background: transparent;
+  color: var(--tf-navy);
+  cursor: pointer;
+  text-align: left;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.tempofaq-card-active .tempofaq-card-question {
+  color: var(--tf-terracotta);
+}
+
+.tempofaq-icon-wrapper {
+  font-size: 10px;
+  color: var(--tf-gold);
+  transition: transform 0.25s ease;
+}
+
+.tempofaq-card-active .tempofaq-icon-wrapper {
+  transform: rotate(180deg);
+  color: var(--tf-terracotta);
+}
+
+.tempofaq-card-answer-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.tempofaq-card-answer {
+  padding: 0 16px 14px;
+}
+
+.tempofaq-card-answer p {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(217, 119, 6, 0.25);
+  color: var(--tf-text-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* CTA SECTION */
+.tempofaq-cta-section {
+  padding: 0 16px 50px;
+}
+
+.tempofaq-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--tf-navy-deep) 0%, var(--tf-navy) 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  border-radius: 14px;
+  color: var(--tf-white);
+  box-shadow: 0 14px 30px rgba(11, 33, 84, 0.16);
+}
+
+.tempofaq-cta-content {
+  max-width: 520px;
+}
+
+.tempofaq-cta-content .tempofaq-section-label {
+  color: var(--tf-saffron);
+}
+
+.tempofaq-cta-content h2 {
+  margin-bottom: 6px;
+  color: var(--tf-white);
+}
+
+.tempofaq-cta-content p {
+  margin: 0;
+  color: rgba(255, 253, 249, 0.84);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tempofaq-cta-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tempofaq-call-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--tf-saffron);
+  background: linear-gradient(135deg, var(--tf-terracotta) 0%, var(--tf-gold) 100%);
+  color: var(--tf-white);
+  text-decoration: none;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tempofaq-call-button:hover {
+  transform: translateY(-1px);
+}
+
+.tempofaq-call-button-light {
+  background: transparent;
+  color: var(--tf-white);
+  border: 1.5px solid rgba(255, 253, 249, 0.5);
+}
+
+.tempofaq-call-button-light:hover {
+  background: rgba(255, 253, 249, 0.12);
+  border-color: var(--tf-saffron);
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .tempofaq-intro-card,
+  .tempofaq-grid,
+  .tempofaq-cta {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .tempofaq-cta-actions {
+    flex-direction: column;
+  }
+}

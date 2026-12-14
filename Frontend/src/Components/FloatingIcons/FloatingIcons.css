@@ -1,0 +1,145 @@
+/* =========================================================
+   FLOATING ICONS — JAGANNATH TOUR & HUB (PURI & ODISHA)
+   Matched to Logo Palette (Royal Navy, Temple Gold & Terracotta)
+   ========================================================= */
+
+.FloatingIcons {
+  --fi-navy: #0b2154;
+  --fi-navy-deep: #07163a;
+  --fi-gold: #d97706;
+  --fi-saffron: #f59e0b;
+  --fi-terracotta: #b83b14;
+  --fi-ivory: #fffdf9;
+
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 9999;
+}
+
+/* Base Button Styles */
+.FloatingIcons__btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--fi-ivory);
+  box-shadow: 0 8px 20px rgba(7, 22, 58, 0.24);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.FloatingIcons__btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--fi-saffron);
+  box-shadow: 0 12px 24px rgba(7, 22, 58, 0.34);
+}
+
+.FloatingIcons__btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.FloatingIcons__btn:focus-visible {
+  outline: 3px solid rgba(217, 119, 6, 0.4);
+  outline-offset: 3px;
+}
+
+/* Base SVG Icon Sizing */
+.FloatingIcons__svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* WhatsApp Variant — Terracotta to Gold */
+.FloatingIcons__btn--whatsapp {
+  background: linear-gradient(135deg, var(--fi-terracotta) 0%, var(--fi-gold) 100%);
+}
+
+.FloatingIcons__btn--whatsapp:hover {
+  background: linear-gradient(135deg, #962b0b 0%, var(--fi-terracotta) 100%);
+}
+
+.FloatingIcons__btn--whatsapp .FloatingIcons__svg {
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+}
+
+/* Call Variant — Royal Navy */
+.FloatingIcons__btn--call {
+  background: linear-gradient(135deg, var(--fi-navy) 0%, #14367d 100%);
+}
+
+.FloatingIcons__btn--call:hover {
+  background: linear-gradient(135deg, var(--fi-navy-deep) 0%, var(--fi-navy) 100%);
+}
+
+.FloatingIcons__btn--call .FloatingIcons__svg {
+  color: var(--fi-saffron);
+}
+
+/* Scroll Variant — Deep Navy with Saffron Arrow */
+.FloatingIcons__btn--scroll {
+  background: linear-gradient(135deg, var(--fi-navy-deep) 0%, var(--fi-navy) 100%);
+  color: var(--fi-saffron);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.FloatingIcons__btn--scroll.FloatingIcons__btn--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.FloatingIcons__btn--scroll.FloatingIcons__btn--visible:hover {
+  background: linear-gradient(135deg, var(--fi-terracotta) 0%, var(--fi-gold) 100%);
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* Responsive Styles for Tablet & Mobile Devices */
+@media (max-width: 768px) {
+  .FloatingIcons {
+    bottom: 16px;
+    right: 16px;
+    gap: 10px;
+  }
+
+  .FloatingIcons__btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .FloatingIcons__svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .FloatingIcons__btn--whatsapp .FloatingIcons__svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .FloatingIcons__btn {
+    transition: none;
+  }
+}
