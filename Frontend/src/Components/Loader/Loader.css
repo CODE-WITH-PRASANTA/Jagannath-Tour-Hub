@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&display=swap');
+
+.Loader {
+  --Loader-navy: #10296b;
+  --Loader-rust: #b9380f;
+  --Loader-gold: #d9a441;
+  --Loader-size: min(86vw, 66vh, 520px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 32px);
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fbf7ef 45%, #e9eef8 100%);
+}
+
+.Loader *,
+.Loader *::before,
+.Loader *::after {
+  box-sizing: border-box;
+}
+
+/* While loading, show only the loader */
+body.Loader-active > *:not(.Loader) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Round stage */
+.Loader__stage {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--Loader-size);
+  height: var(--Loader-size);
+  animation: Loader-open 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.Loader__halo {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 162, 26, 0.28) 50%, transparent 70%);
+  animation: Loader-breathe 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.Loader__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.Loader__beads,
+.Loader__track,
+.Loader__progress {
+  fill: none;
+}
+
+.Loader__beads {
+  stroke: var(--Loader-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7.69;
+}
+
+.Loader__track {
+  stroke: rgba(16, 41, 107, 0.09);
+  stroke-width: 3.5;
+}
+
+.Loader__progress {
+  stroke: url(#LoaderGradient);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+}
+
+.Loader__orbit {
+  position: absolute;
+  inset: 4%;
+  animation: Loader-spin 1.4s linear infinite;
+  will-change: transform;
+}
+
+.Loader__comet {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 220deg, rgba(246, 162, 26, 0.25) 290deg, #f6a21a 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+
+.Loader__pearl {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, #fff 0%, #f8e9c6 40%, #d9a441 100%);
+  box-shadow: 0 0 14px rgba(217, 164, 65, 0.9);
+}
+
+/* Pearl-white medallion with the logo */
+.Loader__disc {
+  position: absolute;
+  inset: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 24px 60px rgba(16, 41, 107, 0.2),
+    0 6px 18px rgba(185, 56, 15, 0.12),
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 5px rgba(217, 164, 65, 0.55);
+}
+
+.Loader__logo {
+  display: block;
+  width: 91%;
+  height: auto;
+  animation: Loader-logo 0.7s 0.1s ease-out both;
+}
+
+.Loader__shine {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-18deg);
+  animation: Loader-shine 1.1s 0.35s ease-in-out both;
+}
+
+/* Text under the circle */
+.Loader__footer {
+  text-align: center;
+  animation: Loader-rise 0.6s 0.2s ease-out both;
+}
+
+.Loader__text {
+  margin: 0;
+  color: var(--Loader-navy);
+  font: italic 600 clamp(20px, 4.5vmin, 32px) / 1.3 'Playfair Display', Georgia, serif;
+}
+
+.Loader__percent {
+  margin: 4px 0 0;
+  color: var(--Loader-rust);
+  font: 600 clamp(13px, 2.4vmin, 17px) / 1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Close animation: soft fade while the circle gently grows */
+.Loader--closing {
+  pointer-events: none;
+  animation: Loader-fade 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: opacity;
+}
+
+.Loader--closing .Loader__stage,
+.Loader--closing .Loader__footer {
+  animation: Loader-leave 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Short landscape phones */
+@media (max-height: 480px) {
+  .Loader {
+    --Loader-size: 68vh;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .Loader__percent {
+    margin: 0;
+  }
+}
+
+@keyframes Loader-open {
+  from { opacity: 0; transform: scale(0.75); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes Loader-logo {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes Loader-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes Loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes Loader-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50%      { opacity: 1;    transform: scale(1.03); }
+}
+
+@keyframes Loader-shine {
+  to { left: 135%; }
+}
+
+@keyframes Loader-leave {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Loader__stage,
+  .Loader__halo,
+  .Loader__orbit,
+  .Loader__logo,
+  .Loader__shine,
+  .Loader__footer,
+  .Loader--closing .Loader__stage,
+  .Loader--closing .Loader__footer {
+    animation: none;
+  }
+}
+
+@keyframes Loader-fade {
+  to { opacity: 0; }
+}

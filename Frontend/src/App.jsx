@@ -13,6 +13,7 @@ import "./App.css";
 // These are visible on every page, so keep
 // them as normal imports.
 // ==========================================
+import Loader from "./Components/Loader/Loader";
 import Topbar from "./Components/Topbar/Topbar";
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/footer/footer";
@@ -64,17 +65,6 @@ const BLogDetails = lazy(() =>
 );
 
 // ==========================================
-// PAGE LOADER
-// ==========================================
-const PageLoader = () => {
-  return (
-    <div className="page-loader">
-      <div className="page-loader-spinner"></div>
-    </div>
-  );
-};
-
-// ==========================================
 // SCROLL TO TOP
 // ==========================================
 const ScrollToTop = () => {
@@ -97,6 +87,14 @@ const ScrollToTop = () => {
 const App = () => {
   return (
     <BrowserRouter>
+      {/* ==========================================
+          WEBSITE LOADER
+          Shows only on first open and on refresh.
+          It removes itself after closing and does
+          not return on route changes.
+      ========================================== */}
+      <Loader duration={1500} />
+
       {/* Scroll to top on route change */}
       <ScrollToTop />
 
@@ -108,159 +106,58 @@ const App = () => {
 
       {/* ==========================================
           LAZY LOADED ROUTES
+          Blank space while a page loads, so no
+          second spinner appears and the footer
+          does not jump up.
       ========================================== */}
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
         <Routes>
+          {/* HOME */}
+          <Route path="/" element={<Home />} />
 
-          {/* ==========================================
-              HOME
-          ========================================== */}
-          <Route
-            path="/"
-            element={<Home />}
-          />
+          {/* CAR RENTAL */}
+          <Route path="/car-rental/sedan-cars" element={<SedanCar />} />
+          <Route path="/car-rental/suv-cars" element={<Suvcars />} />
+          <Route path="/car-rental/luxury-cars" element={<LuxuryCars />} />
+          <Route path="/car-rental/tempo-travellers" element={<TempoTravell />} />
+          <Route path="/car-rental/small-coach" element={<SmlCoach />} />
+          <Route path="/car-rental/urbania-travellers" element={<UrbaniaTraveller />} />
 
-          {/* ==========================================
-              CAR RENTAL
-          ========================================== */}
+          {/* TOURS */}
+          <Route path="/tours" element={<Tours />} />
+          <Route path="/tours/:slug" element={<TourDetails />} />
+          <Route path="/tourdetails" element={<TourDetails />} />
+          <Route path="/tourdetails/:slug" element={<TourDetails />} />
 
-          <Route
-            path="/car-rental/sedan-cars"
-            element={<SedanCar />}
-          />
+          {/* HOTELS */}
+          <Route path="/hotel" element={<Hotel />} />
+          <Route path="/hotel/:slug" element={<HotelRoomDetails />} />
+          <Route path="/hotelroomdetails" element={<HotelRoomDetails />} />
+          <Route path="/hotelroomdetails/:id" element={<HotelRoomDetails />} />
 
-          <Route
-            path="/car-rental/suv-cars"
-            element={<Suvcars />}
-          />
+          {/* OTHER PAGES */}
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/faq" element={<Faqs />} />
+          <Route path="/gallery" element={<Gallery />} />
 
-          <Route
-            path="/car-rental/luxury-cars"
-            element={<LuxuryCars />}
-          />
-
-          <Route
-            path="/car-rental/tempo-travellers"
-            element={<TempoTravell />}
-          />
-
-          <Route
-            path="/car-rental/small-coach"
-            element={<SmlCoach />}
-          />
-
-          <Route
-            path="/car-rental/urbania-travellers"
-            element={<UrbaniaTraveller />}
-          />
-
-          {/* ==========================================
-              TOURS
-          ========================================== */}
-
-          <Route
-            path="/tours"
-            element={<Tours />}
-          />
-
-          <Route
-            path="/tours/:slug"
-            element={<TourDetails />}
-          />
-
-          <Route
-            path="/tourdetails"
-            element={<TourDetails />}
-          />
-
-          <Route
-            path="/tourdetails/:slug"
-            element={<TourDetails />}
-          />
-
-          {/* ==========================================
-              HOTELS
-          ========================================== */}
-
-          <Route
-            path="/hotel"
-            element={<Hotel />}
-          />
-
-          <Route
-            path="/hotel/:slug"
-            element={<HotelRoomDetails />}
-          />
-
-          <Route
-            path="/hotelroomdetails"
-            element={<HotelRoomDetails />}
-          />
-
-          <Route
-            path="/hotelroomdetails/:id"
-            element={<HotelRoomDetails />}
-          />
-
-          {/* ==========================================
-              OTHER PAGES
-          ========================================== */}
-
-          <Route
-            path="/about"
-            element={<About />}
-          />
-
-          <Route
-            path="/contact"
-            element={<Contact />}
-          />
-
-          <Route
-            path="/faq"
-            element={<Faqs />}
-          />
-
-          <Route
-            path="/gallery"
-            element={<Gallery />}
-          />
-
-          {/* ==========================================
-              BLOG
-          ========================================== */}
-
-          <Route
-            path="/blog"
-            element={<Blogs />}
-          />
-
-          <Route
-            path="/blogdetails"
-            element={<BLogDetails />}
-          />
-
+          {/* BLOG */}
+          <Route path="/blog" element={<Blogs />} />
+          <Route path="/blogdetails" element={<BLogDetails />} />
         </Routes>
       </Suspense>
 
-      {/* ==========================================
-          FOOTER
-      ========================================== */}
+      {/* Footer */}
       <Footer />
 
       {/* Floating Social Icons */}
       <FloatingIcons />
 
-      {/* ==========================================
-          FLOATING ENQUIRY
-      ========================================== */}
-      <FloatingForm
-        triggerOnLoad={false}
-      />
+      {/* Floating Enquiry */}
+      <FloatingForm triggerOnLoad={false} />
 
       {/* Floating Support */}
       <FloatingSupport />
-
     </BrowserRouter>
   );
 };
