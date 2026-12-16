@@ -225,7 +225,7 @@ const Sidebar = ({
         {(!isCollapsed || isMobileOpen) && (
           <div className="Sidebar-logo-text-group">
             <span className="Sidebar-logo-text">
-              Jagannath Explorer
+              Jagannath Tour & Hub
             </span>
 
             <span className="Sidebar-logo-tagline">
